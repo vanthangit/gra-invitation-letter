@@ -11,11 +11,13 @@
   let guestName = "";
   let player = null;
   let revealObserver = null;
+  let autoRollRaf = null;
+  let autoRollActive = false;
 
   const withName = (text) => text.replace(/\{name\}/g, guestName);
 
   // =========================================================================
-  // NAME GATE
+  // 1. NAME GATE
   // =========================================================================
   function initGate() {
     const params = new URLSearchParams(window.location.search);
@@ -29,7 +31,7 @@
       e.preventDefault();
       const value = $("guestName").value.trim().replace(/\s+/g, " ");
       if (!value) {
-        $("gateError").textContent = "Bạn nhập tên giúp Thắng nhé ♡";
+        $("gateError").textContent = "Bạn nhập tên giúp Thắng nhé";
         $("guestName").focus();
         return;
       }
@@ -37,19 +39,7 @@
       openInvitation(value);
     });
 
-    $("changeNameBtn").addEventListener("click", () => {
-      $("guestName").value = guestName;
-      document.body.classList.add("is-locked");
-      $("main").setAttribute("aria-hidden", "true");
-      const gate = $("gate");
-      gate.classList.remove("hidden");
-      // force reflow so the fade-in transition runs
-      void gate.offsetWidth;
-      gate.classList.remove("is-leaving");
-      setTimeout(() => $("guestName").focus(), 400);
-    });
-
-    if (!preset) setTimeout(() => $("guestName").focus(), 900);
+    if (!preset) setTimeout(() => $("guestName").focus(), 850);
   }
 
   function openInvitation(name) {
@@ -58,29 +48,34 @@
 
     applyName();
 
-    // Start music on this user gesture (browsers require a click to play audio)
     if (player && !player.isPlaying()) {
-      player.start().then(setMusicUi);
+      player.start();
     }
     $("musicToggleBtn").classList.remove("hidden");
 
-    window.scrollTo({ top: 0, behavior: "auto" });
+    window.scrollTo(0, 0);
     const gate = $("gate");
     gate.classList.add("is-leaving");
     document.body.classList.remove("is-locked");
     $("main").setAttribute("aria-hidden", "false");
-    setTimeout(() => gate.classList.add("hidden"), 950);
+
+    setTimeout(() => {
+      gate.classList.add("hidden");
+      startAutoRoll();
+    }, 900);
   }
 
   // =========================================================================
-  // CONTENT
+  // 2. CONTENT
   // =========================================================================
   function applyName() {
     document.querySelectorAll("[data-name]").forEach((el) => {
       el.textContent = guestName;
     });
     renderTimeline();
-    renderCard();
+    if (window.CardExporter) {
+      window.CardExporter.render($("cardCanvas"), cfg, guestName);
+    }
   }
 
   function renderTimeline() {
@@ -111,15 +106,6 @@
       text.textContent = withName(item.text);
 
       card.append(date, title, text);
-
-      if (item.final) {
-        const cta = document.createElement("a");
-        cta.href = "#invite";
-        cta.className = "gold-btn tl-final-cta";
-        cta.textContent = "Mở thiệp mời ↓";
-        card.appendChild(cta);
-      }
-
       li.append(dot, card);
       list.appendChild(li);
     });
@@ -127,13 +113,84 @@
     observeReveals();
   }
 
-  async function renderCard() {
-    if (!window.CardExporter) return;
-    await window.CardExporter.render($("cardCanvas"), cfg, guestName);
+  // =========================================================================
+  // 3. SMOOTH AUTO-ROLL THROUGH TIMELINE -> STOPS AT FINAL CARD
+  // =========================================================================
+  function stopAutoRoll() {
+    autoRollActive = false;
+    if (autoRollRaf) {
+      cancelAnimationFrame(autoRollRaf);
+      autoRollRaf = null;
+    }
+    $("skipRollBtn").classList.add("hidden");
+  }
+
+  function getInviteScrollTarget() {
+    const invite = $("invite");
+    const rect = invite.getBoundingClientRect();
+    const inviteTop = window.scrollY + rect.top;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    return Math.min(maxScroll, Math.max(0, inviteTop));
+  }
+
+  function startAutoRoll() {
+    if (reduceMotion) return;
+    stopAutoRoll();
+    autoRollActive = true;
+    $("skipRollBtn").classList.remove("hidden");
+
+    const SPEED = 78; // px per second — calm, comfortable reading speed
+    let lastTime = 0;
+
+    function step(now) {
+      if (!autoRollActive) return;
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const targetY = getInviteScrollTarget();
+      const remaining = targetY - window.scrollY;
+
+      if (remaining <= 2) {
+        window.scrollTo(0, targetY);
+        stopAutoRoll();
+        return;
+      }
+
+      // Gentle deceleration in the final 240px as the invitation card centers
+      const easeFactor = remaining < 240 ? Math.max(0.22, remaining / 240) : 1;
+      window.scrollBy(0, SPEED * easeFactor * dt);
+      autoRollRaf = requestAnimationFrame(step);
+    }
+
+    // Brief 0.6s pause at top header before rolling smoothly
+    setTimeout(() => {
+      if (autoRollActive) {
+        autoRollRaf = requestAnimationFrame(step);
+      }
+    }, 600);
+  }
+
+  function initAutoRollControls() {
+    const cancelIfUserInteracts = () => {
+      if (autoRollActive) stopAutoRoll();
+    };
+    window.addEventListener("wheel", cancelIfUserInteracts, { passive: true });
+    window.addEventListener("touchstart", cancelIfUserInteracts, { passive: true });
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Space", " "].includes(e.key)) {
+        cancelIfUserInteracts();
+      }
+    });
+
+    $("skipRollBtn").addEventListener("click", () => {
+      stopAutoRoll();
+      window.scrollTo({ top: getInviteScrollTarget(), behavior: "smooth" });
+    });
   }
 
   // =========================================================================
-  // SCROLL REVEAL + TIMELINE PROGRESS
+  // 4. SCROLL REVEAL + TIMELINE PROGRESS LINE
   // =========================================================================
   function observeReveals() {
     const targets = document.querySelectorAll(".reveal:not(.in-view), .tl-item:not(.in-view)");
@@ -151,7 +208,7 @@
             }
           });
         },
-        { threshold: 0.18, rootMargin: "0px 0px -6% 0px" }
+        { threshold: 0.16, rootMargin: "0px 0px -6% 0px" }
       );
     }
     targets.forEach((el) => revealObserver.observe(el));
@@ -181,7 +238,7 @@
   }
 
   // =========================================================================
-  // 3D CARD TILT + GOLD GLARE
+  // 5. 3D CARD TILT + GOLD GLARE
   // =========================================================================
   function initTilt() {
     const scene = $("cardScene");
@@ -238,7 +295,7 @@
   }
 
   // =========================================================================
-  // GOLD DUST BACKGROUND
+  // 6. AMBIENT GOLD DUST
   // =========================================================================
   function initGoldDust() {
     if (reduceMotion) return;
@@ -253,13 +310,13 @@
     resize();
     window.addEventListener("resize", resize);
 
-    const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 42)));
+    const count = Math.min(30, Math.max(14, Math.floor(window.innerWidth / 46)));
     const ps = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.1 + Math.random() * 2.4,
+      r: 1.1 + Math.random() * 2.2,
       vx: (Math.random() - 0.5) * 0.2,
-      vy: -0.12 - Math.random() * 0.26,
+      vy: -0.12 - Math.random() * 0.24,
       ph: Math.random() * Math.PI * 2,
       sp: 0.012 + Math.random() * 0.018
     }));
@@ -273,7 +330,7 @@
         if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
         if (p.x < -10) p.x = w + 10;
         if (p.x > w + 10) p.x = -10;
-        const a = 0.2 + ((Math.sin(p.ph) + 1) / 2) * 0.5;
+        const a = 0.2 + ((Math.sin(p.ph) + 1) / 2) * 0.48;
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
         g.addColorStop(0, `rgba(222, 184, 102, ${a.toFixed(2)})`);
         g.addColorStop(1, "rgba(222, 184, 102, 0)");
@@ -288,78 +345,26 @@
   }
 
   // =========================================================================
-  // MUSIC
+  // 7. MUSIC + PNG DOWNLOAD
   // =========================================================================
-  function setMusicUi() {
-    const playing = player && player.isPlaying();
+  function setMusicUi(playing) {
+    const title = (cfg.music && cfg.music.title) || "Nhạc nền";
     $("musicToggleBtn").classList.toggle("playing", !!playing);
     $("musicToggleBtn").setAttribute("aria-pressed", String(!!playing));
-    $("musicBtnText").textContent = playing ? "Đang phát nhạc" : "Phát nhạc";
+    $("musicBtnText").textContent = playing ? title : "Phát nhạc";
   }
 
   function initMusic() {
     if (!window.GraduationMusic) return;
-    player = window.GraduationMusic.create(cfg.music && cfg.music.customAudioUrl);
+    player = window.GraduationMusic.create(cfg.music, setMusicUi);
+    setMusicUi(false);
     $("musicToggleBtn").addEventListener("click", async () => {
       await player.toggle();
-      setMusicUi();
     });
   }
 
-  // =========================================================================
-  // CALENDAR + PNG
-  // =========================================================================
-  const pad2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
-
-  function toUtc(iso) {
-    const d = new Date(iso);
-    return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}Z`;
-  }
-
-  function googleCalendarUrl() {
-    const url = new URL("https://calendar.google.com/calendar/render");
-    url.searchParams.set("action", "TEMPLATE");
-    url.searchParams.set("text", cfg.calendar.summary);
-    url.searchParams.set("dates", `${toUtc(cfg.event.dateISO)}/${toUtc(cfg.event.endISO)}`);
-    url.searchParams.set("details", cfg.calendar.description);
-    url.searchParams.set("location", cfg.calendar.location);
-    return url.toString();
-  }
-
-  function downloadIcs() {
-    const esc = (s) => s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//HCM-UTE Graduation//Nguyen Van Thang//VI",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      `UID:graduation-${cfg.graduate.studentId}-2027@hcmute`,
-      `DTSTAMP:${toUtc(new Date().toISOString())}`,
-      `DTSTART:${toUtc(cfg.event.dateISO)}`,
-      `DTEND:${toUtc(cfg.event.endISO)}`,
-      `SUMMARY:${esc(cfg.calendar.summary)}`,
-      `DESCRIPTION:${esc(cfg.calendar.description)}`,
-      `LOCATION:${esc(cfg.calendar.location)}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Le-Tot-Nghiep-Nguyen-Van-Thang.ics";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    toast("Đã tải file lịch — mở file để thêm vào lịch của bạn!");
-  }
-
   async function downloadPng() {
-    toast("Đang tạo ảnh thiệp…");
+    toast("Đang tải ảnh thiệp…");
     const canvas = $("cardCanvas");
     await window.CardExporter.render(canvas, cfg, guestName);
     const a = document.createElement("a");
@@ -375,20 +380,19 @@
     el.textContent = msg;
     el.classList.remove("hidden");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
   }
 
   // =========================================================================
   // INIT
   // =========================================================================
-  $("quoteText").textContent = cfg.message.quote;
+  $("quoteText").textContent = `“${cfg.message.quote}”`;
   $("googleMapsLink").href = cfg.event.mapsUrl;
-  $("googleCalLink").href = googleCalendarUrl();
-  $("downloadIcsBtn").addEventListener("click", downloadIcs);
   $("downloadPngBtn").addEventListener("click", downloadPng);
 
   initMusic();
   initGate();
+  initAutoRollControls();
   initTimelineProgress();
   initTilt();
   initGoldDust();

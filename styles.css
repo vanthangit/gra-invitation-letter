@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORMAL IVORY & GOLD GRADUATION INVITATION — NAME GATE · TIMELINE · 3D CARD
+   FORMAL IVORY & GOLD GRADUATION INVITATION — CLEAN AUTO-ROLL JOURNEY + 3D CARD
    ========================================================================== */
 
 :root {
@@ -24,10 +24,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
@@ -66,14 +62,13 @@ body.is-locked {
   filter: drop-shadow(0 8px 8px rgba(45, 30, 14, 0.22));
 }
 
-/* Gold ornamental rule */
 .gold-rule {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  width: min(240px, 70%);
-  margin: 14px auto;
+  width: min(220px, 64%);
+  margin: 14px auto 0;
 }
 
 .gold-rule span {
@@ -84,7 +79,7 @@ body.is-locked {
 
 .gold-rule i {
   font-style: normal;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--gold);
 }
 
@@ -109,7 +104,7 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   MUSIC PILL
+   FLOATING CONTROLS (MUSIC + SKIP)
    ========================================================================== */
 .music-pill {
   position: fixed;
@@ -168,6 +163,33 @@ body.is-locked {
   to { height: 12px; }
 }
 
+.skip-pill {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(252, 248, 240, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--gold-deep);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -10px rgba(74, 54, 35, 0.35);
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.skip-pill:hover {
+  background: #fff;
+  transform: translateX(-50%) translateY(-1px);
+}
+
 /* ==========================================================================
    1. NAME GATE
    ========================================================================== */
@@ -183,7 +205,7 @@ body.is-locked {
   background:
     radial-gradient(720px 520px at 50% 30%, rgba(255, 251, 240, 0.9), transparent 70%),
     linear-gradient(170deg, #f4ecdd 0%, #e6d8bf 100%);
-  transition: opacity 0.9s ease, visibility 0.9s ease;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
 }
 
 .gate.is-leaving {
@@ -200,17 +222,17 @@ body.is-locked {
   box-shadow:
     0 34px 70px -24px rgba(58, 40, 18, 0.45),
     0 0 0 1px rgba(184, 137, 51, 0.3);
-  animation: gateIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  animation: gateIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
   transform-style: preserve-3d;
 }
 
 .gate.is-leaving .gate-card {
-  transform: translateY(-30px) rotateX(18deg) scale(0.92);
+  transform: translateY(-28px) rotateX(16deg) scale(0.93);
 }
 
 @keyframes gateIn {
-  from { opacity: 0; transform: translateY(26px) rotateX(-12deg) scale(0.96); }
+  from { opacity: 0; transform: translateY(24px) rotateX(-10deg) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
 
@@ -228,7 +250,7 @@ body.is-locked {
 .gate-content {
   position: absolute;
   inset: 0;
-  padding: 16% 17% 18%;
+  padding: 16% 17% 17%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -239,14 +261,14 @@ body.is-locked {
 .gate-cap {
   width: 28cqw;
   height: 15.3cqw;
-  margin-bottom: 1.2cqw;
+  margin-bottom: 1.5cqw;
 }
 
 .gate-title {
   margin: 0;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: 12cqw;
+  font-size: 12.2cqw;
   line-height: 0.94;
   color: var(--ink);
 }
@@ -256,9 +278,9 @@ body.is-locked {
 }
 
 .gate-from {
-  margin: 2cqw 0 4.5cqw;
+  margin: 2.5cqw 0 5.5cqw;
   font-family: var(--font-serif);
-  font-size: 4.5cqw;
+  font-size: 4.6cqw;
   font-weight: 600;
   color: var(--bronze-warm);
 }
@@ -269,10 +291,10 @@ body.is-locked {
 }
 
 .gate-label {
-  font-size: 3.5cqw;
+  font-size: 3.4cqw;
   font-weight: 500;
   color: var(--bronze-soft);
-  margin-bottom: 2.4cqw;
+  margin-bottom: 2.2cqw;
 }
 
 .gate-input {
@@ -281,7 +303,7 @@ body.is-locked {
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid rgba(184, 137, 51, 0.55);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   color: var(--bronze);
   font-family: var(--font-serif);
   font-size: 18px;
@@ -305,7 +327,7 @@ body.is-locked {
 
 .gate-error {
   min-height: 1.2em;
-  margin: 1.6cqw 0 1.6cqw;
+  margin: 1.8cqw 0;
   font-size: 3.2cqw;
   color: #a3482f;
 }
@@ -316,16 +338,8 @@ body.is-locked {
   font-size: 15px;
 }
 
-.gate-note {
-  margin: 3cqw 0 0;
-  max-width: 82%;
-  font-size: 2.8cqw;
-  line-height: 1.45;
-  color: var(--bronze-soft);
-}
-
 /* ==========================================================================
-   2. MAIN STORY
+   2. MAIN TIMELINE + FINAL 3D INVITATION CARD
    ========================================================================== */
 .main {
   position: relative;
@@ -337,11 +351,10 @@ body:not(.is-locked) .main {
   visibility: visible;
 }
 
-/* Scroll reveal with gentle 3D lift */
 .reveal {
   opacity: 0;
-  transform: perspective(1000px) translateY(36px) rotateX(14deg);
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: perspective(1000px) translateY(32px) rotateX(12deg);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.in-view {
@@ -349,112 +362,50 @@ body:not(.is-locked) .main {
   transform: none;
 }
 
-.eyebrow {
-  margin: 0;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
+.journey {
+  padding: 68px 20px 30px;
 }
 
-.section-head {
+.journey-head {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
 }
 
-.section-title {
-  margin: 6px 0 0;
+.salutation {
+  margin: 0 0 6px;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 2.9rem);
-  font-weight: 700;
-  color: var(--bronze);
-}
-
-/* Intro */
-.intro {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 70px 22px 40px;
-  text-align: center;
-}
-
-.intro-inner {
-  max-width: 620px;
-}
-
-.intro-cap {
-  width: 120px;
-  height: 66px;
-  margin: 0 auto 10px;
-}
-
-.script-accent {
-  margin: 0;
-  font-family: var(--font-script);
-  font-size: clamp(2rem, 6vw, 2.8rem);
-  color: var(--gold-deep);
-  line-height: 1.1;
-}
-
-.intro-name {
-  margin: 4px 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 8vw, 4rem);
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--bronze);
-  word-break: break-word;
-}
-
-.intro-text {
-  margin: 0 auto;
-  max-width: 520px;
-  font-size: clamp(0.95rem, 2.4vw, 1.06rem);
-  line-height: 1.8;
+  font-style: italic;
+  font-size: clamp(1.25rem, 3.6vw, 1.6rem);
   color: var(--bronze-soft);
 }
 
-.intro-text strong {
+.salutation strong {
   color: var(--bronze);
+  font-weight: 700;
 }
 
-.scroll-cue {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  margin-top: 34px;
-  font-size: 0.8rem;
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5.5vw, 3rem);
+  font-weight: 700;
+  color: var(--bronze);
+  line-height: 1.15;
+}
+
+.eyebrow {
+  margin: 8px 0 0;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  text-decoration: none;
-}
-
-.scroll-cue svg {
-  width: 22px;
-  height: 22px;
-  animation: bob 1.8s ease-in-out infinite;
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
 }
 
 /* Timeline */
-.journey {
-  padding: 60px 20px 40px;
-}
-
 .timeline {
   position: relative;
-  max-width: 980px;
+  max-width: 940px;
   margin: 0 auto;
 }
 
@@ -486,13 +437,13 @@ body:not(.is-locked) .main {
 .tl-item {
   position: relative;
   width: 50%;
-  padding: 0 52px 54px 0;
+  padding: 0 48px 46px 0;
   perspective: 1000px;
 }
 
 .tl-item:nth-child(even) {
   margin-left: 50%;
-  padding: 0 0 54px 52px;
+  padding: 0 0 46px 48px;
 }
 
 .tl-dot {
@@ -520,20 +471,19 @@ body:not(.is-locked) .main {
 }
 
 .tl-card {
-  position: relative;
-  padding: 22px 24px;
+  padding: 20px 22px;
   border-radius: 16px;
   background: rgba(253, 249, 241, 0.92);
   border: 1px solid var(--gold-line);
-  box-shadow: 0 18px 36px -22px rgba(74, 54, 35, 0.45);
+  box-shadow: 0 18px 36px -22px rgba(74, 54, 35, 0.42);
   opacity: 0;
-  transform: translateY(40px) rotateY(-16deg);
+  transform: translateY(34px) rotateY(-14deg);
   transform-origin: right center;
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tl-item:nth-child(even) .tl-card {
-  transform: translateY(40px) rotateY(16deg);
+  transform: translateY(34px) rotateY(14deg);
   transform-origin: left center;
 }
 
@@ -545,7 +495,7 @@ body:not(.is-locked) .main {
 .tl-date {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--gold-deep);
@@ -554,7 +504,7 @@ body:not(.is-locked) .main {
 .tl-title {
   margin: 4px 0 8px;
   font-family: var(--font-serif);
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--bronze);
@@ -562,8 +512,8 @@ body:not(.is-locked) .main {
 
 .tl-text {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.75;
+  font-size: 0.9rem;
+  line-height: 1.7;
   color: var(--bronze-soft);
 }
 
@@ -571,7 +521,7 @@ body:not(.is-locked) .main {
 .tl-item.tl-final {
   width: 100%;
   margin-left: 0;
-  padding: 10px 0 0;
+  padding: 6px 0 0;
   text-align: center;
 }
 
@@ -580,86 +530,56 @@ body:not(.is-locked) .main {
   top: 0;
   right: auto;
   left: auto;
-  width: 26px;
-  height: 26px;
-  margin: 0 auto 18px;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 16px;
   display: block;
 }
 
 .tl-final .tl-card {
-  max-width: 520px;
+  max-width: 480px;
   margin: 0 auto;
   background:
     linear-gradient(rgba(253, 249, 241, 0.96), rgba(253, 249, 241, 0.96)) padding-box,
     var(--gold-gradient) border-box;
   border: 1.5px solid transparent;
-  transform: translateY(40px) rotateX(18deg);
+  transform: translateY(34px) rotateX(14deg);
   transform-origin: center top;
 }
 
 .tl-final .tl-title {
-  font-size: 2rem;
+  font-size: 1.9rem;
 }
 
-.tl-final-cta {
-  margin-top: 16px;
-  padding: 11px 24px;
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-
-/* Quote */
+/* Quote transition */
 .quote-section {
-  padding: 50px 22px;
+  padding: 36px 22px 26px;
 }
 
 .quote {
-  max-width: 680px;
+  max-width: 600px;
   margin: 0 auto;
   text-align: center;
 }
 
-.quote-mark {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 4.5rem;
-  line-height: 0.6;
-  color: var(--gold);
-}
-
 .quote p {
-  margin: 10px 0 14px;
+  margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(1.3rem, 3.4vw, 1.75rem);
-  line-height: 1.5;
+  font-size: clamp(1.22rem, 3.2vw, 1.58rem);
+  line-height: 1.52;
   color: var(--bronze);
 }
 
-.quote footer {
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--gold-deep);
-}
-
-/* Final invitation */
+/* Final Invitation Card */
 .invite {
-  padding: 50px 16px 70px;
+  min-height: 100svh;
+  padding: 28px 16px 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.invite-name {
-  margin: 6px 0 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 600;
-  color: var(--bronze);
-  word-break: break-word;
+  justify-content: center;
 }
 
 .card-scene {
@@ -696,37 +616,31 @@ body:not(.is-locked) .main {
   border-radius: 14px;
   pointer-events: none;
   mix-blend-mode: screen;
-  opacity: 0.5;
-}
-
-.tilt-hint {
-  margin: 14px 0 0;
-  font-size: 0.76rem;
-  color: var(--bronze-soft);
-  opacity: 0.85;
+  opacity: 0.48;
 }
 
 .actions {
-  margin-top: 18px;
+  margin-top: 20px;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  width: min(560px, 100%);
+  gap: 10px;
+  width: min(460px, 100%);
 }
 
 .action-btn {
+  flex: 1;
+  max-width: 200px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 10px 16px;
+  gap: 8px;
+  padding: 11px 16px;
   border-radius: 999px;
   border: 1px solid var(--gold-line);
-  background: rgba(252, 248, 240, 0.9);
+  background: rgba(252, 248, 240, 0.92);
   color: var(--bronze-dark);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -756,26 +670,6 @@ body:not(.is-locked) .main {
   border-color: transparent;
 }
 
-.see-you {
-  margin: 34px 0 6px;
-  font-family: var(--font-script);
-  font-size: clamp(1.8rem, 5vw, 2.4rem);
-  color: var(--gold-deep);
-  text-align: center;
-}
-
-.link-btn {
-  background: none;
-  border: none;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  color: var(--bronze-soft);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-  padding: 6px;
-}
-
 /* Toast */
 .toast {
   position: fixed;
@@ -799,7 +693,11 @@ body:not(.is-locked) .main {
    ========================================================================== */
 @media (max-width: 760px) {
   .journey {
-    padding: 40px 16px 24px;
+    padding: 58px 16px 20px;
+  }
+
+  .journey-head {
+    margin-bottom: 30px;
   }
 
   .timeline-line {
@@ -811,7 +709,7 @@ body:not(.is-locked) .main {
   .tl-item:nth-child(even) {
     width: 100%;
     margin-left: 0;
-    padding: 0 0 34px 46px;
+    padding: 0 0 32px 46px;
   }
 
   .tl-dot,
@@ -824,7 +722,7 @@ body:not(.is-locked) .main {
   .tl-card,
   .tl-item:nth-child(even) .tl-card {
     padding: 18px 18px;
-    transform: translateY(30px) rotateY(14deg);
+    transform: translateY(28px) rotateY(12deg);
     transform-origin: left center;
   }
 
@@ -861,11 +759,6 @@ body:not(.is-locked) .main {
 
   .tl-final .tl-title {
     font-size: 1.7rem;
-  }
-
-  .action-btn {
-    flex: 1 1 calc(50% - 8px);
-    padding: 11px 10px;
   }
 }
 

@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="is-locked">
-  <!-- Shared graduation cap symbol -->
+  <!-- Graduation cap symbol -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="capTop" x1="18" y1="8" x2="202" y2="74" gradientUnits="userSpaceOnUse">
@@ -45,10 +45,14 @@
 
   <canvas id="goldDustCanvas" class="gold-dust" aria-hidden="true"></canvas>
 
+  <!-- Floating Music Pill -->
   <button id="musicToggleBtn" class="music-pill hidden" type="button" aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền">
     <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span id="musicBtnText">Phát nhạc</span>
+    <span id="musicBtnText">Tạm biệt nhé</span>
   </button>
+
+  <!-- Skip Auto-Roll Pill (only visible while auto-scrolling) -->
+  <button id="skipRollBtn" class="skip-pill hidden" type="button">Xem thiệp ↓</button>
 
   <!-- ================================================================
        1. NAME GATE
@@ -61,43 +65,24 @@
         <h1 class="gate-title"><span>Graduation</span><span>Invitation</span></h1>
         <p class="gate-from">From <strong>Nguyễn Văn Thắng</strong></p>
 
-        <label for="guestName" class="gate-label">Xin cho Thắng biết tên của bạn</label>
+        <label for="guestName" class="gate-label">Tên của bạn</label>
         <input id="guestName" class="gate-input" type="text" maxlength="40" placeholder="Ví dụ: Anh Minh, Cô Lan, Bố Mẹ…" enterkeyhint="go" />
         <p id="gateError" class="gate-error" aria-live="polite"></p>
 
         <button type="submit" class="gold-btn gate-btn">Mở thiệp mời</button>
-        <p class="gate-note">♪ Thiệp có nhạc nền — bạn nhớ bật âm lượng nhé</p>
       </div>
     </form>
   </div>
 
   <!-- ================================================================
-       2. MAIN STORY
+       2. AUTO-SCROLLING JOURNEY & FINAL INVITATION CARD
        ================================================================ -->
   <main id="main" class="main" aria-hidden="true">
-    <!-- Intro -->
-    <section class="intro">
-      <div class="intro-inner reveal">
-        <svg class="cap-icon intro-cap" aria-hidden="true"><use href="#capSymbol"/></svg>
-        <p class="script-accent">Thân gửi</p>
-        <h2 class="intro-name" data-name>bạn</h2>
-        <div class="gold-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-        <p class="intro-text">
-          Cảm ơn <strong data-name>bạn</strong> đã mở tấm thiệp này.<br />
-          Trước khi đến với lời mời, mời <strong data-name>bạn</strong> cùng Thắng nhìn lại hành trình bốn năm thanh xuân tại HCM-UTE.
-        </p>
-        <a href="#journey" class="scroll-cue">
-          <span>Bắt đầu hành trình</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- Timeline -->
     <section class="journey" id="journey">
-      <header class="section-head reveal">
-        <p class="eyebrow">2022 — 2027</p>
+      <header class="journey-head reveal">
+        <p class="salutation">Thân gửi <strong data-name>bạn</strong></p>
         <h2 class="section-title">Hành Trình Thanh Xuân</h2>
+        <p class="eyebrow">2022 — 2027 · HCM-UTE</p>
         <div class="gold-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
       </header>
 
@@ -107,51 +92,30 @@
       </div>
     </section>
 
-    <!-- Quote -->
     <section class="quote-section">
       <blockquote class="quote reveal">
-        <span class="quote-mark" aria-hidden="true">“</span>
         <p id="quoteText"></p>
-        <footer>— Nguyễn Văn Thắng</footer>
       </blockquote>
     </section>
 
-    <!-- Final Invitation Card -->
     <section class="invite" id="invite">
-      <header class="section-head reveal">
-        <p class="eyebrow">Lời mời dành riêng cho</p>
-        <h2 class="invite-name" data-name>bạn</h2>
-      </header>
-
       <div class="card-scene reveal" id="cardScene">
         <div class="card-tilt" id="cardTilt">
           <canvas id="cardCanvas" class="card-canvas" width="1200" height="1800" role="img" aria-label="Thiệp mời Lễ Tốt Nghiệp của Nguyễn Văn Thắng"></canvas>
           <div class="card-glare" id="cardGlare" aria-hidden="true"></div>
         </div>
       </div>
-      <p class="tilt-hint">Di chuột hoặc chạm vào thiệp để xem hiệu ứng 3D</p>
 
       <nav class="actions" aria-label="Tiện ích">
         <a id="googleMapsLink" class="action-btn action-gold" href="#" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           <span>Chỉ đường</span>
         </a>
-        <a id="googleCalLink" class="action-btn" href="#" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          <span>Google Calendar</span>
-        </a>
-        <button id="downloadIcsBtn" class="action-btn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
-          <span>Lưu lịch</span>
-        </button>
         <button id="downloadPngBtn" class="action-btn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           <span>Tải ảnh thiệp</span>
         </button>
       </nav>
-
-      <p class="see-you">Hẹn gặp <span data-name>bạn</span> tại HCM-UTE!</p>
-      <button id="changeNameBtn" class="link-btn" type="button">Không phải bạn? Đổi tên người nhận</button>
     </section>
   </main>
 
