@@ -356,9 +356,8 @@
   // =========================================================================
   // 7. MUSIC + PNG DOWNLOAD
   // =========================================================================
-  function setMusicUi(playing, mode) {
-    const activeMode = mode || (player && player.getMode && player.getMode());
-    const title = activeMode === "ballad" ? "Nhạc nền" : ((cfg.music && cfg.music.title) || "Nhạc nền");
+  function setMusicUi(playing) {
+    const title = (cfg.music && cfg.music.title) || "Nhạc nền";
     $("musicToggleBtn").classList.toggle("playing", !!playing);
     $("musicToggleBtn").setAttribute("aria-pressed", String(!!playing));
     $("musicBtnText").textContent = playing ? title : "Phát nhạc";

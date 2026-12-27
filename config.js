@@ -13,7 +13,6 @@ window.INVITATION_CONFIG = {
     university: "HCM-UTE"
   },
 
-  // Số điện thoại in trực tiếp lên thiệp
   contact: {
     phone: "0369 945 674"
   },
@@ -30,7 +29,6 @@ window.INVITATION_CONFIG = {
   },
 
   message: {
-    // Hiển thị mặc định khi mở link gốc không có ?to=
     defaultCoverName: "Gia đình, Thầy Cô & Các bạn",
     defaultPronoun: "mọi người",
     body:
@@ -70,13 +68,8 @@ window.INVITATION_CONFIG = {
   ],
 
   music: {
-    // "A Million Dreams" — The Greatest Showman Cast (Official Audio, vào thẳng điệp khúc 1:04)
-    youtubeId: "pSQk-4fddDI",
+    src: "assets/a-million-dreams.mp3",
     startSeconds: 64,
-    title: "A Million Dreams",
-    // Để phát đúng bài hát này trên iPhone (không bật màn hình video): chép file MP3/M4A vào assets/ và điền vào đây (VD: "assets/a-million-dreams.mp3")
-    customAudioUrl: "",
-    // Giây bắt đầu cho file MP3/M4A ở trên (để 64 nếu là bản gốc chưa cắt để vào thẳng điệp khúc, để 0 nếu đã cắt sẵn)
-    customAudioStartSeconds: 64
+    title: "A Million Dreams"
   }
 };
