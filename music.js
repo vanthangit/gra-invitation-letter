@@ -218,6 +218,8 @@
         }
         return await start();
       },
+      start: start,
+      stop: stop,
       isPlaying: () => isPlaying
     };
   }
