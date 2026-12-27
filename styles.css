@@ -670,56 +670,6 @@ body:not(.is-locked) .main {
   border-color: transparent;
 }
 
-/* Contact Info Strip */
-.contact-bar {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(184, 137, 51, 0.28);
-  width: min(420px, 100%);
-  text-align: center;
-}
-
-.contact-label {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  margin-bottom: 8px;
-}
-
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 16px;
-}
-
-.contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--bronze-dark);
-  text-decoration: none;
-  transition: color 0.18s ease;
-}
-
-.contact-link svg {
-  width: 14px;
-  height: 14px;
-  color: var(--gold-deep);
-  flex-shrink: 0;
-}
-
-.contact-link:hover {
-  color: var(--gold-deep);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* Toast */
 .toast {
   position: fixed;

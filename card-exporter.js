@@ -228,7 +228,15 @@
     // Closing
     ctx.fillStyle = "#9C754D";
     ctx.font = `700 38px ${FONT_SERIF}`;
-    ctx.fillText(config.message.closing, cx, y + 26);
+    ctx.fillText(config.message.closing, cx, y + 24);
+
+    // Contact phone directly on the invitation card
+    const phone = config.contact && config.contact.phone ? config.contact.phone.trim() : "";
+    if (phone) {
+      ctx.fillStyle = "#7D6248";
+      ctx.font = `500 24px ${FONT_SANS}`;
+      ctx.fillText(`Liên hệ: ${phone}`, cx, y + 84);
+    }
 
     return canvas;
   }

@@ -13,11 +13,9 @@ window.INVITATION_CONFIG = {
     university: "HCM-UTE"
   },
 
-  // Thông tin liên hệ hiển thị gọn bên dưới thiệp (điền SĐT / link Zalo của bạn nếu muốn hiển thị thêm)
+  // Số điện thoại in trực tiếp lên thiệp (thay bằng SĐT thật của bạn)
   contact: {
-    phone: "",
-    zaloUrl: "",
-    email: "nvthangforwork@gmail.com"
+    phone: "0xxx xxx xxx"
   },
 
   event: {
@@ -69,10 +67,10 @@ window.INVITATION_CONFIG = {
   ],
 
   music: {
-    // "Unwritten" — Natasha Bedingfield (vào thẳng điệp khúc "Feel the rain on your skin / Today is where your book begins")
-    youtubeId: "b7k0a5hYnSI",
-    startSeconds: 48,
-    title: "Unwritten",
+    // "Somewhere over the Rainbow" — Israel "IZ" Kamakawiwoʻole (nhẹ nhàng, chill, vào thẳng đoạn hát 0:35)
+    youtubeId: "V1bFr2SWP1I",
+    startSeconds: 35,
+    title: "Over the Rainbow",
     // Hoặc chép file MP3 vào assets/ rồi điền đường dẫn (VD: "assets/music.mp3")
     customAudioUrl: ""
   }
