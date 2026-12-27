@@ -21,8 +21,7 @@ window.INVITATION_CONFIG = {
   event: {
     weekday: "Thứ Bảy",
     datePiped: "09 | 01 | 2027",
-    // Khi trường chốt giờ chính thức, đổi thành dạng "09:30 - 11:00"
-    timeRange: "Ca 2 · Buổi sáng",
+    timeRange: "11h - 12h",
     venue: "Hội trường lớn · HCM-UTE",
     address: "01 Võ Văn Ngân, P. Linh Chiểu, TP. Thủ Đức, TP.HCM",
     mapsUrl:
