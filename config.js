@@ -30,6 +30,9 @@ window.INVITATION_CONFIG = {
   },
 
   message: {
+    // Hiển thị mặc định khi mở link gốc không có ?to=
+    defaultCoverName: "Gia đình, Thầy Cô & Các bạn",
+    defaultPronoun: "mọi người",
     body:
       "Đây là một dấu mốc đẹp mà Thắng muốn lưu giữ ở tuổi thanh xuân. Sẽ thật hạnh phúc nếu trong khoảnh khắc đáng nhớ ấy có sự hiện diện của {name}.",
     quote:

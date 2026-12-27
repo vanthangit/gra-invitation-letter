@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/card-bg.jpg" />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body class="is-locked">
   <!-- Graduation cap symbol -->
@@ -55,22 +55,24 @@
   <button id="skipRollBtn" class="skip-pill hidden" type="button">Xem thiệp ↓</button>
 
   <!-- ================================================================
-       1. NAME GATE
+       1. PERSONALIZED 1-TAP COVER
        ================================================================ -->
   <div id="gate" class="gate">
-    <form id="gateForm" class="gate-card" autocomplete="off" novalidate>
+    <div class="gate-card">
       <img class="gate-bg" src="assets/card-bg.jpg" alt="" aria-hidden="true" draggable="false" />
       <div class="gate-content">
         <svg class="cap-icon gate-cap" aria-hidden="true"><use href="#capSymbol"/></svg>
         <h1 class="gate-title"><span>Graduation</span><span>Invitation</span></h1>
         <p class="gate-from">From <strong>Nguyễn Văn Thắng</strong></p>
 
-        <input id="guestName" class="gate-input" type="text" maxlength="40" aria-label="Nhập tên của bạn" placeholder="Nhập tên của bạn" enterkeyhint="go" />
-        <p id="gateError" class="gate-error" aria-live="polite"></p>
+        <div class="gate-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
 
-        <button type="submit" class="gold-btn gate-btn">Mở thiệp mời</button>
+        <p class="gate-invite-label">Trân trọng kính mời</p>
+        <p id="coverRecipient" class="gate-recipient">Gia đình, Thầy Cô &amp; Các bạn</p>
+
+        <button id="openBtn" type="button" class="gold-btn gate-btn">Mở thiệp mời</button>
       </div>
-    </form>
+    </div>
   </div>
 
   <!-- ================================================================
@@ -120,9 +122,9 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=3"></script>
-  <script src="music.js?v=3"></script>
-  <script src="card-exporter.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="config.js?v=4"></script>
+  <script src="music.js?v=4"></script>
+  <script src="card-exporter.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

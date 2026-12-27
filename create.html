@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tạo Link Thiệp Mời Cá Nhân Hoá · Nguyễn Văn Thắng</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#efe5d3" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bronze-dark: #4a3623;
+      --bronze: #6c4c2d;
+      --bronze-soft: #7d6248;
+      --gold: #c59843;
+      --gold-deep: #8d6420;
+      --gold-line: rgba(184, 137, 51, 0.38);
+      --gold-grad: linear-gradient(135deg, #9d6f20 0%, #d4ab53 50%, #9b6d1f 100%);
+      --ok: #2e7d52;
+      --ok-bg: rgba(46, 125, 82, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--bronze-dark);
+      background:
+        radial-gradient(700px 480px at 15% 5%, rgba(255, 251, 240, 0.9), transparent 70%),
+        linear-gradient(170deg, #f4ecdd 0%, #e8dcc5 100%);
+      padding: 28px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    h1 {
+      margin: 6px 0 6px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--bronze);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--bronze-soft);
+    }
+
+    .panel {
+      background: rgba(253, 249, 241, 0.94);
+      border: 1px solid var(--gold-line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 16px 36px -22px rgba(74, 54, 35, 0.35);
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--bronze);
+    }
+
+    .hint {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--bronze-soft);
+      line-height: 1.55;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 137, 51, 0.5);
+      background: #fff;
+      color: var(--bronze-dark);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--gold-deep);
+      box-shadow: 0 0 0 3px rgba(197, 152, 67, 0.18);
+    }
+
+    .link-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #f7efe0;
+      border: 1px dashed rgba(184, 137, 51, 0.55);
+      font-size: 0.82rem;
+      color: var(--bronze);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: #fff;
+      color: var(--bronze-dark);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-deep);
+    }
+
+    .btn-gold {
+      background: var(--gold-grad);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.76rem;
+    }
+
+    .btn-done {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: rgba(46, 125, 82, 0.35);
+    }
+
+    .batch-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(184, 137, 51, 0.25);
+    }
+
+    .batch-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .batch-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bronze);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .batch-url {
+      font-size: 0.74rem;
+      color: var(--bronze-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .batch-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3a2a16;
+      color: #fcf8f0;
+      border: 1px solid rgba(216, 178, 92, 0.7);
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px -10px rgba(42, 30, 14, 0.55);
+      z-index: 50;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .panel { padding: 18px 16px; }
+      .batch-row { flex-direction: column; align-items: stretch; }
+      .batch-actions { justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">Công cụ tạo link riêng cho Thắng</p>
+      <h1>Gửi Thiệp Theo Tên Từng Người</h1>
+      <p class="subtitle">Người nhận mở link sẽ thấy đúng tên của mình ngay trên bìa và trong thiệp — không cần tự nhập.</p>
+    </header>
+
+    <!-- Single Guest -->
+    <section class="panel">
+      <h2>1. Tạo nhanh cho 1 người</h2>
+      <input id="singleName" type="text" maxlength="40" placeholder="Gõ tên người nhận (VD: Anh Minh, Cô Lan, Bố Mẹ, Bạn Linh…)" />
+      <div id="singleLinkBox" class="link-box"></div>
+      <div class="btn-row">
+        <button id="copySingleLink" class="btn btn-gold" type="button">Sao chép link</button>
+        <button id="copySingleMsg" class="btn" type="button">Sao chép lời mời + link</button>
+        <a id="previewSingle" class="btn" href="#" target="_blank" rel="noopener noreferrer">Xem thử ↗</a>
+      </div>
+    </section>
+
+    <!-- Batch List -->
+    <section class="panel">
+      <h2>2. Tạo hàng loạt theo danh sách</h2>
+      <p class="hint">Nhập hoặc dán danh sách khách mời (mỗi dòng 1 tên). Bấm Copy đến đâu sẽ tự đánh dấu <strong>Đã copy ✓</strong> để khỏi gửi sót.</p>
+      <textarea id="batchInput" placeholder="Bố Mẹ&#10;Thầy Hùng&#10;Anh Minh&#10;Bạn Linh"></textarea>
+      <div id="batchList" class="batch-list"></div>
+    </section>
+
+    <!-- General Public Link -->
+    <section class="panel">
+      <h2>3. Link chung (đăng Facebook / gửi nhóm)</h2>
+      <div id="publicLinkBox" class="link-box"></div>
+      <div class="btn-row">
+        <button id="copyPublicLink" class="btn" type="button">Sao chép link chung</button>
+        <a id="previewPublic" class="btn" href="#" target="_blank" rel="noopener noreferrer">Xem thử ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+
+      // Build clean base URL pointing to index directory
+      const baseUrl = new URL("./", window.location.href).href;
+
+      function buildUrl(name) {
+        const clean = (name || "").trim().replace(/\s+/g, " ");
+        if (!clean) return baseUrl;
+        return `${baseUrl}?to=${encodeURIComponent(clean).replace(/%20/g, "+")}`;
+      }
+
+      function buildMessage(name) {
+        const clean = (name || "").trim().replace(/\s+/g, " ");
+        const url = buildUrl(clean);
+        if (!clean) {
+          return `Thắng thân gửi mọi người thiệp mời Lễ Tốt Nghiệp tại HCM-UTE (sáng Thứ Bảy, 09/01/2027):\n${url}`;
+        }
+        return `Thắng thân gửi ${clean} thiệp mời Lễ Tốt Nghiệp tại HCM-UTE (sáng Thứ Bảy, 09/01/2027) ạ:\n${url}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+      }
+
+      async function copyText(text, toastMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          showToast(toastMsg || "Đã sao chép!");
+          return true;
+        } catch (_) {
+          showToast("Không sao chép tự động được — hãy bôi đen copy giúp mình nhé.");
+          return false;
+        }
+      }
+
+      // Single guest section
+      function updateSingle() {
+        const name = $("singleName").value.trim().replace(/\s+/g, " ");
+        const url = buildUrl(name);
+        $("singleLinkBox").textContent = url;
+        $("previewSingle").href = url;
+      }
+
+      $("singleName").addEventListener("input", updateSingle);
+      $("copySingleLink").addEventListener("click", () => {
+        const name = $("singleName").value.trim().replace(/\s+/g, " ");
+        copyText(buildUrl(name), name ? `Đã copy link cho ${name}!` : "Đã copy link chung!");
+      });
+      $("copySingleMsg").addEventListener("click", () => {
+        const name = $("singleName").value.trim().replace(/\s+/g, " ");
+        copyText(buildMessage(name), name ? `Đã copy lời mời cho ${name}!` : "Đã copy lời mời!");
+      });
+
+      // Batch list section
+      function renderBatch() {
+        const lines = $("batchInput").value
+          .split(/\r?\n/)
+          .map((l) => l.trim().replace(/\s+/g, " "))
+          .filter(Boolean);
+
+        const wrap = $("batchList");
+        wrap.innerHTML = "";
+
+        lines.forEach((name) => {
+          const url = buildUrl(name);
+          const row = document.createElement("div");
+          row.className = "batch-row";
+
+          const info = document.createElement("div");
+          info.className = "batch-info";
+          info.innerHTML = `<div class="batch-name"></div><div class="batch-url"></div>`;
+          info.querySelector(".batch-name").textContent = name;
+          info.querySelector(".batch-url").textContent = url;
+
+          const actions = document.createElement("div");
+          actions.className = "batch-actions";
+
+          const copyLinkBtn = document.createElement("button");
+          copyLinkBtn.type = "button";
+          copyLinkBtn.className = "btn btn-sm btn-gold";
+          copyLinkBtn.textContent = "Copy link";
+          copyLinkBtn.addEventListener("click", async () => {
+            if (await copyText(url, `Đã copy link cho ${name}!`)) {
+              copyLinkBtn.textContent = "Đã copy ✓";
+              copyLinkBtn.classList.remove("btn-gold");
+              copyLinkBtn.classList.add("btn-done");
+            }
+          });
+
+          const copyMsgBtn = document.createElement("button");
+          copyMsgBtn.type = "button";
+          copyMsgBtn.className = "btn btn-sm";
+          copyMsgBtn.textContent = "Copy tin nhắn";
+          copyMsgBtn.addEventListener("click", async () => {
+            if (await copyText(buildMessage(name), `Đã copy lời mời cho ${name}!`)) {
+              copyMsgBtn.textContent = "Đã copy ✓";
+              copyMsgBtn.classList.add("btn-done");
+            }
+          });
+
+          const viewLink = document.createElement("a");
+          viewLink.className = "btn btn-sm";
+          viewLink.href = url;
+          viewLink.target = "_blank";
+          viewLink.rel = "noopener noreferrer";
+          viewLink.textContent = "Xem";
+
+          actions.append(copyLinkBtn, copyMsgBtn, viewLink);
+          row.append(info, actions);
+          wrap.appendChild(row);
+        });
+      }
+
+      $("batchInput").addEventListener("input", renderBatch);
+
+      // Public link
+      $("publicLinkBox").textContent = baseUrl;
+      $("previewPublic").href = baseUrl;
+      $("copyPublicLink").addEventListener("click", () => copyText(baseUrl, "Đã copy link chung!"));
+
+      updateSingle();
+    })();
+  </script>
+</body>
+</html>

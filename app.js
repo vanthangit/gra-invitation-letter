@@ -7,50 +7,40 @@
   const $ = (id) => document.getElementById(id);
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let guestName = "";
+  const params = new URLSearchParams(window.location.search);
+  const rawName = (params.get("to") || params.get("guest") || params.get("n") || "").trim().replace(/\s+/g, " ");
+  const guestName = rawName;
+  const displayPronoun = rawName || cfg.message.defaultPronoun || "mọi người";
+  const coverName = rawName || cfg.message.defaultCoverName || "Gia đình, Thầy Cô & Các bạn";
+
   let player = null;
   let revealObserver = null;
   let autoRollRaf = null;
   let autoRollActive = false;
 
-  const withName = (text) => text.replace(/\{name\}/g, guestName);
+  const withName = (text) => text.replace(/\{name\}/g, displayPronoun);
 
   // =========================================================================
-  // 1. NAME GATE
+  // 1. PERSONALIZED 1-TAP COVER
   // =========================================================================
   function initGate() {
-    const params = new URLSearchParams(window.location.search);
-    const preset = (params.get("to") || "").trim();
-    const input = $("guestName");
-    input.value = preset;
+    const recEl = $("coverRecipient");
+    recEl.textContent = coverName;
+    if (coverName.length > 18) {
+      recEl.classList.add("is-long");
+    }
 
-    // Clear input cleanly on browser back/refresh (including Safari BFCache)
-    window.addEventListener("pageshow", () => {
-      if (document.body.classList.contains("is-locked")) {
-        input.value = preset;
-      }
-    });
+    if (rawName) {
+      document.title = `Thiệp Mời Lễ Tốt Nghiệp · Thân gửi ${rawName}`;
+    }
 
-    $("gateForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const value = input.value.trim().replace(/\s+/g, " ");
-      if (!value) {
-        $("gateError").textContent = "Bạn nhập tên giúp Thắng nhé";
-        input.focus();
-        return;
-      }
-      $("gateError").textContent = "";
-      openInvitation(value);
-    });
-
-    if (!preset) setTimeout(() => input.focus(), 850);
-  }
-
-  function openInvitation(name) {
-    guestName = name;
-
+    // Pre-hydrate timeline & card immediately so everything is ready on tap
     applyName();
 
+    $("openBtn").addEventListener("click", openInvitation);
+  }
+
+  function openInvitation() {
     if (player && !player.isPlaying()) {
       player.start();
     }
@@ -73,7 +63,7 @@
   // =========================================================================
   function applyName() {
     document.querySelectorAll("[data-name]").forEach((el) => {
-      el.textContent = guestName;
+      el.textContent = displayPronoun;
     });
     renderTimeline();
     if (window.CardExporter) {
