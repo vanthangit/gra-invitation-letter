@@ -18,6 +18,7 @@
   function createMusicPlayer(musicConfig, onStateChange) {
     const cfg = musicConfig || {};
     const customUrl = (cfg.customAudioUrl || "").trim();
+    const customStart = Math.max(0, Number(cfg.customAudioStartSeconds) || 0);
     const youtubeId = (cfg.youtubeId || "").trim();
     const startSeconds = Math.max(0, Number(cfg.startSeconds) || 0);
 
@@ -66,9 +67,17 @@
 
     function playNativeAudio() {
       try {
+        if (mode === "audio" && customStart > 0 && audio.currentTime < customStart) {
+          try { audio.currentTime = customStart; } catch (_) {}
+        }
         const p = audio.play();
         if (p && typeof p.then === "function") {
-          p.then(() => notify(true)).catch(() => notify(false));
+          p.then(() => {
+            if (mode === "audio" && customStart > 0 && audio.currentTime < customStart) {
+              try { audio.currentTime = customStart; } catch (_) {}
+            }
+            notify(true);
+          }).catch(() => notify(false));
         } else {
           notify(true);
         }

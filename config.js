@@ -74,7 +74,9 @@ window.INVITATION_CONFIG = {
     youtubeId: "pSQk-4fddDI",
     startSeconds: 64,
     title: "A Million Dreams",
-    // Hoặc chép file MP3 vào assets/ rồi điền đường dẫn (VD: "assets/music.mp3")
-    customAudioUrl: ""
+    // Để phát đúng bài hát này trên iPhone (không bật màn hình video): chép file MP3/M4A vào assets/ và điền vào đây (VD: "assets/a-million-dreams.mp3")
+    customAudioUrl: "",
+    // Giây bắt đầu cho file MP3/M4A ở trên (để 64 nếu là bản gốc chưa cắt để vào thẳng điệp khúc, để 0 nếu đã cắt sẵn)
+    customAudioStartSeconds: 64
   }
 };
