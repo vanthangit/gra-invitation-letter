@@ -156,20 +156,21 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 2 / 3;
-  border-radius: 16px;
+  border-radius: 14px;
   transform-style: preserve-3d;
   will-change: transform;
+  background-color: #faf4e8;
   box-shadow:
-    0 34px 70px -24px rgba(58, 40, 18, 0.46),
-    0 12px 28px -12px rgba(96, 68, 30, 0.28),
-    0 0 0 1px rgba(184, 137, 51, 0.35);
-  animation: cardEntrance 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    0 32px 68px -22px rgba(58, 40, 18, 0.42),
+    0 12px 26px -12px rgba(96, 68, 30, 0.22),
+    0 0 0 1px rgba(184, 137, 51, 0.28);
+  animation: cardEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes cardEntrance {
   from {
     opacity: 0;
-    transform: translateY(24px) rotateX(10deg) scale(0.96);
+    transform: translateY(22px) rotateX(8deg) scale(0.97);
   }
   to {
     opacity: 1;
@@ -177,42 +178,36 @@ body {
   }
 }
 
-/* Subtle 3D paper thickness edge */
-.invitation-card::after {
-  content: "";
+/* Embossed Ivory & Gold Floral Background Image */
+.card-bg-img {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
-  transform: translateZ(-5px);
-  background: linear-gradient(145deg, #d7c39f, #b49664);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  z-index: 0;
   pointer-events: none;
-}
-
-/* Embossed Ivory & Gold Floral Background Layer */
-.card-paper-layer {
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  background: url("assets/card-bg.jpg") center / cover no-repeat #faf4e8;
-  transform: translateZ(0);
-  overflow: hidden;
+  user-select: none;
+  display: block;
 }
 
 /* Dynamic Metallic Gold Sheen Overlay */
 .card-glare {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: 14px;
+  z-index: 1;
   pointer-events: none;
-  transform: translateZ(8px);
-  opacity: 0.45;
+  transform: translateZ(1px);
+  opacity: 0.42;
   background: radial-gradient(
     circle at 50% 35%,
-    rgba(255, 245, 214, 0.52) 0%,
-    rgba(218, 178, 98, 0.14) 36%,
-    transparent 68%
+    rgba(255, 248, 224, 0.55) 0%,
+    rgba(224, 186, 108, 0.12) 34%,
+    transparent 65%
   );
-  mix-blend-mode: soft-light;
+  mix-blend-mode: screen;
 }
 
 /* ==========================================================================
@@ -220,10 +215,10 @@ body {
    ========================================================================== */
 .card-content {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   width: 100%;
   height: 100%;
-  padding: 11.5% 16.5% 11.5%;
+  padding: 12.5% 17% 12%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -234,9 +229,9 @@ body {
 
 /* Graduation Cap floating highest in 3D depth */
 .cap-wrap {
-  width: clamp(68px, 22%, 122px);
-  margin-top: 2px;
-  transform: translateZ(44px);
+  width: clamp(86px, 28%, 146px);
+  margin-top: 0;
+  transform: translateZ(38px);
 }
 
 .grad-cap-svg {
@@ -497,7 +492,7 @@ body {
   }
 
   .card-content {
-    padding: 11% 14.5% 11%;
+    padding: 12% 15.5% 11.5%;
   }
 
   .utility-bar {
