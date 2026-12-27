@@ -5,172 +5,215 @@
   if (!cfg) return;
 
   const $ = (id) => document.getElementById(id);
-
-  // =========================================================================
-  // 1. HYDRATE CONTENT FROM config.js + OPTIONAL ?to= PERSONALIZATION
-  // =========================================================================
   const params = new URLSearchParams(window.location.search);
   const customRecipient = (params.get("to") || params.get("guest") || "").trim();
-  const activeRecipient = customRecipient || cfg.greeting.defaultRecipient;
 
-  function hydrateContent() {
-    $("coverUniversity").textContent = cfg.graduate.universityFull.toUpperCase();
-    $("coverName").textContent = cfg.graduate.fullName;
-    $("coverMeta").textContent = `${cfg.graduate.major} · ${cfg.graduate.faculty}`;
-    $("coverDate").textContent = cfg.event.dateDisplay;
-    $("coverSession").textContent = cfg.event.session;
-    $("coverVenue").textContent = cfg.event.venue;
+  // =========================================================================
+  // 1. POPULATE INVITATION CONTENT
+  // =========================================================================
+  function hydrate() {
+    $("graduateName").textContent = cfg.graduate.fullName;
+    $("graduateMajor").textContent = `${cfg.graduate.major} · ${cfg.graduate.faculty}`;
 
-    $("greetingPrefix").textContent = cfg.greeting.prefix;
-    $("recipientName").textContent = activeRecipient;
+    $("eventWeekday").textContent = cfg.event.weekday;
+    $("eventDate").textContent = cfg.event.datePiped;
+    $("eventTime").textContent = `— ${cfg.event.timeRange} —`;
 
-    const paraWrap = $("letterParagraphs");
-    paraWrap.innerHTML = "";
-    cfg.greeting.paragraphs.forEach((text) => {
-      const p = document.createElement("p");
-      p.textContent = text;
-      paraWrap.appendChild(p);
-    });
-    $("letterSignoff").textContent = cfg.greeting.signOff;
-
-    $("quoteText").textContent = cfg.quote.text;
-    $("quoteCaption").textContent = cfg.quote.caption;
-
-    $("eventDateTime").textContent = `${cfg.event.dateDisplay} · ${cfg.event.session}`;
-    $("eventTimeNote").textContent = cfg.event.timeNote;
     $("eventVenue").textContent = cfg.event.venue;
     $("eventAddress").textContent = cfg.event.address;
-    $("eventMeetupNote").textContent = cfg.event.meetupNote;
+
+    if (customRecipient) {
+      const recEl = $("recipientLine");
+      recEl.textContent = `Thân gửi ${customRecipient},`;
+      recEl.classList.remove("hidden");
+    }
+
+    $("inviteMessage").textContent = cfg.message.body;
+    $("inviteQuote").textContent = `“${cfg.message.quote}”`;
+    $("closingText").textContent = cfg.message.closing;
 
     $("googleMapsLink").href = cfg.event.mapsUrl;
     $("googleCalLink").href = buildGoogleCalendarUrl();
-
-    if (cfg.graduate.phone) {
-      const phoneLink = $("contactPhoneLink");
-      phoneLink.href = `tel:${cfg.graduate.phone.replace(/\s+/g, "")}`;
-      $("contactPhoneText").textContent = `Gọi ${cfg.graduate.shortName}`;
-      phoneLink.classList.remove("hidden");
-    }
-    if (cfg.graduate.zaloUrl) {
-      const zaloLink = $("contactZaloLink");
-      zaloLink.href = cfg.graduate.zaloUrl;
-      zaloLink.classList.remove("hidden");
-    }
-
-    if (customRecipient) {
-      $("cardRecipientInput").value = customRecipient;
-    }
   }
 
   // =========================================================================
-  // 2. SLIDER NAVIGATION (ARROWS, DOTS, SWIPE, KEYBOARD)
+  // 2. INTERACTIVE 3D TILT + IDLE BREATHING FLOAT + GOLD FOIL GLARE
   // =========================================================================
-  const totalSlides = 4;
-  let currentSlide = 0;
+  function init3DCard() {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
 
-  function goToSlide(index) {
-    currentSlide = Math.max(0, Math.min(totalSlides - 1, index));
-    $("sliderTrack").style.transform = `translateX(-${currentSlide * 100}%)`;
-    $("slideCounter").textContent = `0${currentSlide + 1} / 0${totalSlides}`;
+    const scene = $("cardScene");
+    const card = $("invitationCard");
+    const glare = $("cardGlare");
 
-    const isFirst = currentSlide === 0;
-    const isLast = currentSlide === totalSlides - 1;
+    let targetRx = 0;
+    let targetRy = 0;
+    let currentRx = 0;
+    let currentRy = 0;
+    let targetGlareX = 50;
+    let targetGlareY = 35;
+    let currentGlareX = 50;
+    let currentGlareY = 35;
+    let isPointerActive = false;
 
-    $("prevSlideBtn").disabled = isFirst;
-    $("nextSlideBtn").disabled = isLast;
-    $("mobilePrevBtn").disabled = isFirst;
-    $("mobileNextBtn").disabled = isLast;
+    const MAX_TILT = 9.5;
 
-    document.querySelectorAll("#sliderDots .dot").forEach((dot, i) => {
-      const active = i === currentSlide;
-      dot.classList.toggle("active", active);
-      dot.setAttribute("aria-selected", String(active));
-    });
+    function updateFromPoint(clientX, clientY) {
+      const rect = scene.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
 
-    if (currentSlide === totalSlides - 1) {
-      renderPreviewCard();
+      targetRy = nx * MAX_TILT;
+      targetRx = -ny * MAX_TILT;
+      targetGlareX = 50 + nx * 32;
+      targetGlareY = 50 + ny * 32;
     }
-  }
 
-  function initSlider() {
-    $("prevSlideBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
-    $("nextSlideBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
-    $("mobilePrevBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
-    $("mobileNextBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
-    $("openInvitationBtn").addEventListener("click", () => goToSlide(1));
-
-    document.querySelectorAll("#sliderDots .dot").forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const idx = Number(dot.dataset.slide);
-        if (!Number.isNaN(idx)) goToSlide(idx);
-      });
+    scene.addEventListener("pointermove", (e) => {
+      isPointerActive = true;
+      updateFromPoint(e.clientX, e.clientY);
     });
 
-    // Keyboard navigation (ignore when typing inside input)
-    document.addEventListener("keydown", (e) => {
-      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
-      if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
-      else if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+    scene.addEventListener("pointerleave", () => {
+      isPointerActive = false;
     });
 
-    // Touch swipe support
-    const viewport = $("sliderViewport");
-    let startX = 0;
-    let startY = 0;
-    let tracking = false;
-
-    viewport.addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      tracking = true;
-    }, { passive: true });
-
-    viewport.addEventListener("touchend", (e) => {
-      if (!tracking) return;
-      tracking = false;
-      const dx = e.changedTouches[0].clientX - startX;
-      const dy = e.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        if (dx < 0) goToSlide(currentSlide + 1);
-        else goToSlide(currentSlide - 1);
+    // Gentle mobile touch drag tilt
+    scene.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 1) {
+        isPointerActive = true;
+        updateFromPoint(e.touches[0].clientX, e.touches[0].clientY);
       }
     }, { passive: true });
 
-    goToSlide(0);
+    scene.addEventListener("touchend", () => {
+      isPointerActive = false;
+    });
+
+    function animate(now) {
+      if (!isPointerActive) {
+        // Gentle, dignified breathing sway in 3D space when idle
+        const t = now * 0.001;
+        targetRy = Math.sin(t * 0.75) * 3.2;
+        targetRx = Math.cos(t * 0.55) * 2.2;
+        targetGlareX = 50 + Math.sin(t * 0.75) * 18;
+        targetGlareY = 38 + Math.cos(t * 0.55) * 14;
+      }
+
+      currentRx += (targetRx - currentRx) * 0.085;
+      currentRy += (targetRy - currentRy) * 0.085;
+      currentGlareX += (targetGlareX - currentGlareX) * 0.085;
+      currentGlareY += (targetGlareY - currentGlareY) * 0.085;
+
+      const shadowX = (-currentRy * 2.1).toFixed(1);
+      const shadowY = (30 + currentRx * 1.8).toFixed(1);
+
+      card.style.transform = `rotateX(${currentRx.toFixed(2)}deg) rotateY(${currentRy.toFixed(2)}deg)`;
+      card.style.boxShadow =
+        `${shadowX}px ${shadowY}px 70px -22px rgba(58, 40, 18, 0.45), ` +
+        `0 12px 26px -12px rgba(96, 68, 30, 0.25), ` +
+        `0 0 0 1px rgba(184, 137, 51, 0.36)`;
+
+      glare.style.background =
+        `radial-gradient(circle at ${currentGlareX.toFixed(1)}% ${currentGlareY.toFixed(1)}%, ` +
+        `rgba(255, 246, 218, 0.58) 0%, rgba(218, 178, 98, 0.16) 35%, transparent 68%)`;
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
   }
 
   // =========================================================================
-  // 3. COUNTDOWN
+  // 3. FLOATING AMBIENT GOLDEN SHIMMER DUST PARTICLES
   // =========================================================================
-  const targetTime = new Date(cfg.event.dateISO).getTime();
+  function initGoldDust() {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
 
+    const canvas = $("goldDustCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const count = Math.min(36, Math.max(18, Math.floor(window.innerWidth / 40)));
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.2 + Math.random() * 2.6,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: -0.15 - Math.random() * 0.28,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.012 + Math.random() * 0.018
+    }));
+
+    function frame() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += p.speed;
+
+        if (p.y < -12) {
+          p.y = height + 12;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -12) p.x = width + 12;
+        if (p.x > width + 12) p.x = -12;
+
+        const alpha = 0.22 + ((Math.sin(p.phase) + 1) / 2) * 0.52;
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
+        grad.addColorStop(0, `rgba(222, 184, 102, ${alpha.toFixed(2)})`);
+        grad.addColorStop(1, "rgba(222, 184, 102, 0)");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  // =========================================================================
+  // 4. MUSIC TOGGLE
+  // =========================================================================
+  function initMusic() {
+    if (!window.GraduationMusic) return;
+    const player = window.GraduationMusic.create(cfg.music && cfg.music.customAudioUrl);
+    const btn = $("musicToggleBtn");
+    const label = $("musicBtnText");
+
+    function setUi(playing) {
+      btn.classList.toggle("playing", playing);
+      btn.setAttribute("aria-pressed", String(playing));
+      label.textContent = playing ? "Đang phát nhạc" : "Phát nhạc nền";
+    }
+
+    btn.addEventListener("click", async () => {
+      const playing = await player.toggle();
+      setUi(playing);
+    });
+  }
+
+  // =========================================================================
+  // 5. CALENDAR (.ICS + GOOGLE CALENDAR) & PNG EXPORT
+  // =========================================================================
   function pad2(n) {
     return String(Math.max(0, Math.floor(n))).padStart(2, "0");
   }
 
-  function updateCountdown() {
-    const diff = targetTime - Date.now();
-    if (diff <= 0) {
-      $("countdownGrid").classList.add("hidden");
-      $("countdownDoneBanner").classList.remove("hidden");
-      return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    $("cdDays").textContent = pad2(days);
-    $("cdHours").textContent = pad2(hours);
-    $("cdMinutes").textContent = pad2(minutes);
-    $("cdSeconds").textContent = pad2(seconds);
-  }
-
-  // =========================================================================
-  // 4. GOOGLE CALENDAR & .ICS DOWNLOAD
-  // =========================================================================
   function formatUtcForCal(isoStr) {
     const d = new Date(isoStr);
     return (
@@ -195,7 +238,7 @@
     const startUtc = formatUtcForCal(cfg.event.dateISO);
     const endUtc = formatUtcForCal(cfg.event.endISO);
     const nowUtc = formatUtcForCal(new Date().toISOString());
-    const escapeIcs = (s) =>
+    const esc = (s) =>
       s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 
     const ics = [
@@ -209,9 +252,9 @@
       `DTSTAMP:${nowUtc}`,
       `DTSTART:${startUtc}`,
       `DTEND:${endUtc}`,
-      `SUMMARY:${escapeIcs(cfg.calendar.summary)}`,
-      `DESCRIPTION:${escapeIcs(cfg.calendar.description)}`,
-      `LOCATION:${escapeIcs(cfg.calendar.location)}`,
+      `SUMMARY:${esc(cfg.calendar.summary)}`,
+      `DESCRIPTION:${esc(cfg.calendar.description)}`,
+      `LOCATION:${esc(cfg.calendar.location)}`,
       "END:VEVENT",
       "END:VCALENDAR"
     ].join("\r\n");
@@ -229,85 +272,34 @@
     showToast("Đã tải file lịch (.ics)!");
   }
 
-  // =========================================================================
-  // 5. PNG CARD EXPORT & COPY LINK
-  // =========================================================================
-  let renderTimer = null;
-
-  function renderPreviewCard() {
-    const canvas = $("cardPreviewCanvas");
-    const recipient = $("cardRecipientInput").value.trim();
-    if (window.CardExporter) {
-      window.CardExporter.render(canvas, cfg, {
-        recipient: recipient || activeRecipient
-      });
-    }
-  }
-
-  async function downloadPngCard() {
-    const canvas = $("cardPreviewCanvas");
-    const recipient = $("cardRecipientInput").value.trim();
-    await window.CardExporter.render(canvas, cfg, {
-      recipient: recipient || activeRecipient
-    });
-
+  async function handleDownloadPng() {
+    if (!window.CardExporter) return;
+    showToast("Đang tạo thiệp ảnh độ phân giải cao...");
+    const dataUrl = await window.CardExporter.exportPng(cfg, customRecipient);
     const link = document.createElement("a");
     link.download = "Thiep-Moi-Le-Tot-Nghiep-Nguyen-Van-Thang.png";
-    link.href = canvas.toDataURL("image/png");
+    link.href = dataUrl;
     link.click();
-
-    showToast("Đã tải thiệp ảnh PNG (1200×1600)!");
+    showToast("Đã tải thiệp ảnh PNG (1200×1800)!");
   }
 
-  let toastTimeout = null;
-  function showToast(message) {
-    const toast = $("toast");
-    toast.textContent = message;
-    toast.classList.remove("hidden");
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-      toast.classList.add("hidden");
-    }, 2600);
-  }
-
-  async function copyInvitationLink() {
-    const url = window.location.href;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(url);
-      } else {
-        const tmp = document.createElement("textarea");
-        tmp.value = url;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        document.body.removeChild(tmp);
-      }
-      showToast("Đã sao chép đường dẫn thiệp mời!");
-    } catch (_) {
-      showToast("Hãy sao chép đường dẫn trực tiếp trên thanh địa chỉ.");
-    }
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
   }
 
   // =========================================================================
-  // 6. INIT
+  // INIT
   // =========================================================================
-  function init() {
-    hydrateContent();
-    initSlider();
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-    renderPreviewCard();
+  hydrate();
+  init3DCard();
+  initGoldDust();
+  initMusic();
 
-    $("downloadIcsBtn").addEventListener("click", downloadIcsFile);
-    $("downloadPngBtn").addEventListener("click", downloadPngCard);
-    $("copyLinkBtn").addEventListener("click", copyInvitationLink);
-
-    $("cardRecipientInput").addEventListener("input", () => {
-      clearTimeout(renderTimer);
-      renderTimer = setTimeout(renderPreviewCard, 180);
-    });
-  }
-
-  init();
+  $("downloadIcsBtn").addEventListener("click", downloadIcsFile);
+  $("downloadPngBtn").addEventListener("click", handleDownloadPng);
 })();

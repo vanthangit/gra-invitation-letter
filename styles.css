@@ -1,29 +1,21 @@
 /* ==========================================================================
-   CLASSIC CHAMPAGNE GOLD & IVORY GRADUATION INVITATION SLIDER
+   FORMAL EMBOSSED IVORY & CHAMPAGNE GOLD 3D GRADUATION INVITATION
    Nguyễn Văn Thắng · HCM-UTE 2027
    ========================================================================== */
 
 :root {
-  --bg-outer: #efe6d5;
-  --bg-card: #fcf8f0;
-  --bg-card-soft: #f7efdf;
+  --bg-top: #f2eadb;
+  --bg-bottom: #e5d8c0;
+  --bronze-dark: #4a3623;
+  --bronze-main: #6d4e2e;
+  --bronze-warm: #9a744c;
+  --bronze-soft: #7c6045;
+  --gold-accent: #c59843;
+  --gold-deep: #8d6420;
+  --ink-script: #191512;
 
-  --gold-deep: #8e6319;
-  --gold-main: #b88933;
-  --gold-bright: #d8b25c;
-  --gold-pale: #e8d3a2;
-  --gold-tint: rgba(184, 137, 51, 0.11);
-  --gold-border: rgba(184, 137, 51, 0.34);
-  --gold-border-strong: rgba(184, 137, 51, 0.58);
-
-  --ink-primary: #2a2118;
-  --ink-secondary: #544637;
-  --ink-muted: #84735e;
-
-  --gold-gradient: linear-gradient(135deg, #9d6f20 0%, #d4ab53 48%, #a77826 100%);
-
+  --font-script: "Great Vibes", cursive;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-script: "Dancing Script", cursive;
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -41,706 +33,440 @@ body {
 }
 
 body {
-  font-family: var(--font-sans);
-  color: var(--ink-primary);
-  background: var(--bg-outer);
   min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--bronze-dark);
+  background:
+    radial-gradient(680px 480px at 20% 10%, rgba(255, 250, 238, 0.72), transparent 70%),
+    radial-gradient(640px 520px at 85% 90%, rgba(197, 152, 67, 0.22), transparent 70%),
+    linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px 20px;
+  padding: 58px 16px 32px;
   position: relative;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-.ambient-bg {
+/* Ambient Golden Dust Canvas */
+.gold-dust-canvas {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  background:
-    radial-gradient(640px 420px at 18% 12%, rgba(216, 178, 92, 0.28), transparent 70%),
-    radial-gradient(640px 460px at 84% 88%, rgba(184, 137, 51, 0.22), transparent 70%),
-    linear-gradient(160deg, #f3ebdc 0%, #e9dec8 100%);
+  z-index: 0;
 }
 
 /* ==========================================================================
-   STAGE & SIDE ARROWS
+   FLOATING MUSIC BUTTON
    ========================================================================== */
-.invitation-stage {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 820px;
-  display: flex;
+.music-pill {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-
-.nav-arrow {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid var(--gold-border-strong);
-  background: rgba(252, 248, 240, 0.92);
+  gap: 9px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 137, 51, 0.5);
+  background: rgba(252, 248, 240, 0.88);
+  backdrop-filter: blur(8px);
   color: var(--gold-deep);
-  display: grid;
-  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 8px 24px -10px rgba(96, 66, 16, 0.3);
-  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 8px 22px -10px rgba(74, 54, 35, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.nav-arrow svg {
-  width: 20px;
-  height: 20px;
-}
-
-.nav-arrow:hover:not(:disabled) {
+.music-pill:hover {
+  transform: translateY(-1px);
   background: #ffffff;
-  transform: scale(1.06);
 }
 
-.nav-arrow:disabled {
-  opacity: 0.32;
-  cursor: default;
+.music-pill.playing {
+  background: linear-gradient(135deg, #a27424 0%, #d4ab53 55%, #9f7122 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.music-bars i {
+  display: block;
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.2s ease;
+}
+
+.music-bars i:nth-child(2) { height: 10px; }
+.music-bars i:nth-child(3) { height: 7px; }
+
+.music-pill.playing .music-bars i {
+  animation: eqPulse 1s ease-in-out infinite alternate;
+}
+
+.music-pill.playing .music-bars i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.music-pill.playing .music-bars i:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+@keyframes eqPulse {
+  0% { height: 4px; }
+  100% { height: 13px; }
 }
 
 /* ==========================================================================
-   MAIN LUXURY INVITATION CARD FRAME
+   3D CARD STAGE & PERSPECTIVE
    ========================================================================== */
-.slider-card {
+.stage {
   position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 680px;
-  background:
-    radial-gradient(480px 300px at 50% 0%, rgba(232, 211, 162, 0.25), transparent 72%),
-    var(--bg-card);
-  border-radius: 24px;
-  border: 1.5px solid var(--gold-border-strong);
-  box-shadow:
-    0 24px 60px -22px rgba(78, 53, 14, 0.32),
-    0 2px 10px rgba(142, 99, 25, 0.08),
-    inset 0 0 0 8px var(--bg-card),
-    inset 0 0 0 9.5px rgba(184, 137, 51, 0.32);
-  overflow: hidden;
+  max-width: 540px;
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
-/* Subtle Gold Corner Flourishes */
-.corner {
+.card-scene {
+  width: 100%;
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.invitation-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow:
+    0 34px 70px -24px rgba(58, 40, 18, 0.46),
+    0 12px 28px -12px rgba(96, 68, 30, 0.28),
+    0 0 0 1px rgba(184, 137, 51, 0.35);
+  animation: cardEntrance 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotateX(10deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+/* Subtle 3D paper thickness edge */
+.invitation-card::after {
+  content: "";
   position: absolute;
-  width: 24px;
-  height: 24px;
+  inset: 0;
+  border-radius: 16px;
+  transform: translateZ(-5px);
+  background: linear-gradient(145deg, #d7c39f, #b49664);
   pointer-events: none;
-  z-index: 3;
-  border-color: var(--gold-main);
-  border-style: solid;
-  opacity: 0.7;
 }
 
-.corner-tl { top: 16px; left: 16px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
-.corner-tr { top: 16px; right: 16px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
-.corner-bl { bottom: 16px; left: 16px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
-.corner-br { bottom: 16px; right: 16px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+/* Embossed Ivory & Gold Floral Background Layer */
+.card-paper-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: url("assets/card-bg.jpg") center / cover no-repeat #faf4e8;
+  transform: translateZ(0);
+  overflow: hidden;
+}
 
-.card-topbar {
+/* Dynamic Metallic Gold Sheen Overlay */
+.card-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  transform: translateZ(8px);
+  opacity: 0.45;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 245, 214, 0.52) 0%,
+    rgba(218, 178, 98, 0.14) 36%,
+    transparent 68%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* ==========================================================================
+   CARD CONTENT (CENTERED INSIDE EMBOSSED INNER FRAME WITH 3D PARALLAX)
+   ========================================================================== */
+.card-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 11.5% 16.5% 11.5%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 32px 6px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-}
-
-.topbar-page {
-  color: var(--gold-deep);
-}
-
-/* ==========================================================================
-   SLIDER TRACK & TRANSITION
-   ========================================================================== */
-.slider-viewport {
-  width: 100%;
-  overflow: hidden;
-  touch-action: pan-y;
-}
-
-.slider-track {
-  display: flex;
-  width: 100%;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.slide {
-  flex: 0 0 100%;
-  width: 100%;
-  padding: 14px 36px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 550px;
-}
-
-.slide-inner {
-  width: 100%;
-}
-
-/* Gold Ornament Divider */
-.gold-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 18px auto;
-  max-width: 280px;
-}
-
-.gold-divider-sm {
-  margin: 12px auto 20px;
-  max-width: 210px;
-}
-
-.gold-divider span {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
-}
-
-.gold-divider i {
-  font-style: normal;
-  font-size: 0.78rem;
-  color: var(--gold-main);
-}
-
-/* Common Section Headers */
-.section-eyebrow {
-  margin: 0;
   text-align: center;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--gold-deep);
-  text-transform: uppercase;
+  transform-style: preserve-3d;
 }
 
-.section-heading {
-  margin: 6px 0 0;
-  text-align: center;
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--ink-primary);
+/* Graduation Cap floating highest in 3D depth */
+.cap-wrap {
+  width: clamp(68px, 22%, 122px);
+  margin-top: 2px;
+  transform: translateZ(44px);
 }
 
-/* ==========================================================================
-   SLIDE 1: COVER
-   ========================================================================== */
-.cover-inner {
-  text-align: center;
-  padding: 6px 4px;
-}
-
-.crest-ornament {
-  width: 82px;
-  margin: 0 auto 10px;
-}
-
-.crest-ornament svg {
+.grad-cap-svg {
   width: 100%;
   height: auto;
   display: block;
 }
 
-.kicker-school {
-  margin: 0 0 8px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--ink-muted);
+/* Calligraphy Title */
+.title-block {
+  transform: translateZ(30px);
+  margin-top: -4px;
 }
 
-.script-accent {
-  margin: 0 0 2px;
+.script-title {
+  margin: 0;
   font-family: var(--font-script);
-  font-size: clamp(1.75rem, 4vw, 2.2rem);
-  font-weight: 600;
-  color: var(--gold-deep);
-  line-height: 1.25;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 8.2vw, 3.4rem);
+  line-height: 0.92;
+  color: var(--ink-script);
+  text-shadow: 0 2px 6px rgba(42, 30, 14, 0.08);
 }
 
-.cover-title {
+.script-title span {
+  display: block;
+}
+
+/* Honoree */
+.honoree-block {
+  transform: translateZ(26px);
+}
+
+.from-label {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 6vw, 3.1rem);
+  font-size: clamp(0.85rem, 3vw, 1.24rem);
   font-weight: 700;
   letter-spacing: 0.06em;
-  line-height: 1.08;
-  background: var(--gold-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.cover-subtitle {
-  margin: 6px 0 0;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: var(--ink-muted);
+  color: var(--bronze-warm);
 }
 
 .graduate-name {
-  margin: 0;
+  margin: 2px 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 4.8vw, 2.45rem);
+  font-size: clamp(1.38rem, 5.6vw, 2.38rem);
   font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.2;
+  line-height: 1.12;
+  color: var(--bronze-main);
+  letter-spacing: 0.01em;
 }
 
-.graduate-meta {
-  margin: 6px 0 0;
-  font-size: 0.9rem;
+.graduate-major {
+  margin: 3px 0 0;
+  font-size: clamp(0.6rem, 2vw, 0.78rem);
   font-weight: 500;
-  color: var(--ink-secondary);
+  letter-spacing: 0.04em;
+  color: var(--bronze-soft);
 }
 
-.cover-date-box {
-  margin: 22px auto 24px;
-  padding: 14px 20px;
-  max-width: 440px;
-  border-radius: 14px;
-  background: var(--bg-card-soft);
-  border: 1px solid var(--gold-border);
+/* Schedule Block */
+.schedule-block {
+  transform: translateZ(22px);
 }
 
-.cover-date-day,
-.cover-date-session {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--gold-deep);
-}
-
-.cover-date-sep {
-  margin: 0 8px;
-  color: var(--gold-main);
-}
-
-.cover-venue {
-  margin: 5px 0 0;
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
-}
-
-.cover-cta {
-  padding: 12px 28px;
-  font-size: 0.92rem;
-}
-
-/* ==========================================================================
-   SLIDE 2: LETTER & QUOTE
-   ========================================================================== */
-.letter-card-box {
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid var(--gold-border);
-  border-radius: 16px;
-  padding: 20px 22px;
-  margin-bottom: 16px;
-}
-
-.letter-salutation {
-  margin: 0 0 10px;
-  font-size: 0.96rem;
-  color: var(--ink-primary);
-}
-
-.letter-salutation strong {
-  color: var(--gold-deep);
-  font-weight: 700;
-}
-
-.letter-paragraphs p {
-  margin: 0 0 10px;
-  font-size: 0.9rem;
-  line-height: 1.72;
-  color: var(--ink-secondary);
-}
-
-.letter-signoff {
-  margin: 12px 0 0;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.quote-box {
-  position: relative;
+.event-weekday {
   margin: 0;
-  padding: 18px 22px 16px;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #f8eed9 0%, #f3e4c3 100%);
-  border: 1px solid var(--gold-border-strong);
-  text-align: center;
-}
-
-.quote-mark {
-  display: block;
   font-family: var(--font-serif);
-  font-size: 2.5rem;
-  line-height: 0.55;
-  color: var(--gold-main);
-  margin-bottom: 6px;
+  font-size: clamp(0.98rem, 3.8vw, 1.58rem);
+  font-weight: 600;
+  line-height: 1.14;
+  color: var(--bronze-warm);
 }
 
-.quote-box p {
-  margin: 0 0 8px;
+.event-date {
+  margin: 1px 0 0;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--ink-primary);
+  font-size: clamp(1.1rem, 4.3vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.14;
+  color: var(--bronze-warm);
 }
 
-.quote-box footer {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--gold-deep);
-}
-
-/* ==========================================================================
-   SLIDE 3: COUNTDOWN, DETAILS & ACTIONS
-   ========================================================================== */
-.countdown-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.cd-item {
-  background: var(--bg-card-soft);
-  border: 1px solid var(--gold-border);
-  border-radius: 14px;
-  padding: 11px 6px;
-  text-align: center;
-}
-
-.cd-num {
-  display: block;
+.event-time {
+  margin: 3px 0 0;
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: clamp(0.82rem, 2.9vw, 1.18rem);
   font-weight: 700;
-  line-height: 1;
-  color: var(--gold-deep);
+  letter-spacing: 0.04em;
+  color: #8b633c;
 }
 
-.cd-label {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink-muted);
+/* Venue */
+.venue-block {
+  transform: translateZ(20px);
 }
 
-.done-banner {
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: var(--gold-tint);
-  border: 1px solid var(--gold-border);
-  text-align: center;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--gold-deep);
-  margin-bottom: 16px;
-}
-
-.info-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.info-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid var(--gold-border);
-}
-
-.info-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--gold-tint);
-  color: var(--gold-deep);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.info-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.info-label {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  margin-bottom: 2px;
-}
-
-.info-title {
-  margin: 0 0 2px;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.info-desc {
+.venue-name {
   margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-.info-desc-main {
-  color: var(--ink-primary);
-  font-weight: 500;
-}
-
-.action-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
-}
-
-/* ==========================================================================
-   SLIDE 4: EXPORT PNG & SHARE
-   ========================================================================== */
-.export-layout {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 22px;
-  align-items: center;
-}
-
-.export-preview-box {
-  background: var(--bg-card-soft);
-  border: 1px solid var(--gold-border);
-  border-radius: 16px;
-  padding: 10px;
-  display: flex;
-  justify-content: center;
-}
-
-#cardPreviewCanvas {
-  width: 100%;
-  max-width: 245px;
-  height: auto;
-  aspect-ratio: 3 / 4;
-  border-radius: 10px;
-  box-shadow: 0 12px 28px -12px rgba(78, 53, 14, 0.35);
-  display: block;
-}
-
-.export-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.export-desc {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--ink-secondary);
-}
-
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.field-label span {
-  font-weight: 400;
-  color: var(--ink-muted);
-}
-
-.gold-input {
-  width: 100%;
-  padding: 10px 13px;
-  border-radius: 11px;
-  border: 1px solid var(--gold-border-strong);
-  background: #ffffff;
-  color: var(--ink-primary);
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.gold-input:focus {
-  border-color: var(--gold-deep);
-  box-shadow: 0 0 0 3px rgba(184, 137, 51, 0.16);
-}
-
-.export-closing {
-  margin: 4px 0 0;
-  font-family: var(--font-script);
-  font-size: 1.35rem;
-  color: var(--gold-deep);
-  text-align: center;
-}
-
-/* ==========================================================================
-   GOLD BUTTONS
-   ========================================================================== */
-.gold-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
+  gap: 5px;
+  font-size: clamp(0.7rem, 2.4vw, 0.94rem);
   font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  color: var(--bronze-dark);
 }
 
-.gold-btn svg {
-  width: 16px;
-  height: 16px;
+.pin-icon {
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
 }
 
-.gold-btn:hover {
-  transform: translateY(-1px);
+.venue-address {
+  margin: 2px 0 0;
+  font-size: clamp(0.56rem, 1.85vw, 0.73rem);
+  color: var(--bronze-soft);
+  line-height: 1.38;
 }
 
-.btn-full {
+/* Message & Quote */
+.message-block {
+  transform: translateZ(18px);
+  max-width: 96%;
+}
+
+.recipient-line {
+  margin: 0 0 3px;
+  font-size: clamp(0.66rem, 2.15vw, 0.84rem);
+  font-weight: 600;
+  color: var(--bronze-main);
+}
+
+.invite-message {
+  margin: 0;
+  font-size: clamp(0.61rem, 2.02vw, 0.82rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--bronze-soft);
+}
+
+.hairline-divider {
+  width: 88px;
+  height: 1px;
+  margin: 6px auto;
+  background: linear-gradient(90deg, transparent, rgba(164, 123, 82, 0.65), transparent);
+}
+
+.invite-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.68rem, 2.25vw, 0.92rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: #7d5d3e;
+}
+
+/* Formal Closing */
+.closing-block {
+  transform: translateZ(20px);
+}
+
+.closing-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.82rem, 2.8vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bronze-warm);
+}
+
+/* ==========================================================================
+   UTILITY BAR BELOW CARD
+   ========================================================================== */
+.utility-bar {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
 }
 
-.gold-btn-primary {
-  background: var(--gold-gradient);
-  color: #ffffff;
-  box-shadow: 0 8px 20px -8px rgba(142, 99, 25, 0.58);
+.util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 137, 51, 0.45);
+  background: rgba(252, 248, 240, 0.86);
+  backdrop-filter: blur(6px);
+  color: var(--bronze-dark);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -10px rgba(74, 54, 35, 0.35);
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.gold-btn-primary:hover {
-  box-shadow: 0 10px 24px -6px rgba(142, 99, 25, 0.68);
+.util-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
-.gold-btn-outline {
-  background: rgba(255, 255, 255, 0.78);
-  color: var(--gold-deep);
-  border-color: var(--gold-border-strong);
-}
-
-.gold-btn-outline:hover {
+.util-btn:hover {
+  transform: translateY(-1px);
   background: #ffffff;
   border-color: var(--gold-deep);
 }
 
-/* ==========================================================================
-   SLIDER FOOTER DOTS & MINI NAV
-   ========================================================================== */
-.slider-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 30px 22px;
-  border-top: 1px solid rgba(184, 137, 51, 0.18);
+.util-btn-gold {
+  background: linear-gradient(135deg, #9d6f20 0%, #d4ab53 50%, #9b6d1f 100%);
+  color: #ffffff;
+  border-color: transparent;
 }
 
-.slider-dots {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border-radius: 999px;
-  border: none;
-  background: var(--gold-pale);
-  cursor: pointer;
-  transition: width 0.25s ease, background-color 0.25s ease;
-}
-
-.dot.active {
-  width: 28px;
-  background: var(--gold-main);
-}
-
-.mini-nav-btn {
-  background: transparent;
-  border: none;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--gold-deep);
-  cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 8px;
-  transition: opacity 0.2s ease, background-color 0.2s ease;
-}
-
-.mini-nav-btn:hover:not(:disabled) {
-  background: var(--gold-tint);
-}
-
-.mini-nav-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.swipe-hint {
-  position: relative;
-  z-index: 1;
-  margin: 14px 0 0;
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-  text-align: center;
+.util-btn-gold:hover {
+  background: linear-gradient(135deg, #8e6319 0%, #dfb861 50%, #8e6319 100%);
 }
 
 /* ==========================================================================
-   TOAST & UTILITIES
+   TOAST & HELPERS
    ========================================================================== */
 .hidden {
   display: none !important;
@@ -751,56 +477,43 @@ body {
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 60;
-  background: #3a2a14;
+  z-index: 50;
+  background: #3a2a16;
   color: #fcf8f0;
-  font-size: 0.84rem;
+  border: 1px solid rgba(216, 178, 92, 0.7);
+  font-size: 0.82rem;
   font-weight: 500;
-  padding: 11px 18px;
+  padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid var(--gold-bright);
-  box-shadow: 0 12px 26px -10px rgba(42, 33, 24, 0.55);
+  box-shadow: 0 12px 28px -10px rgba(42, 30, 14, 0.55);
 }
 
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE TWEAKS
    ========================================================================== */
-@media (max-width: 780px) {
-  .nav-arrow {
-    display: none;
-  }
-
+@media (max-width: 520px) {
   body {
-    padding: 12px 10px 16px;
+    padding: 60px 12px 28px;
   }
 
-  .card-topbar {
-    padding: 20px 24px 4px;
+  .card-content {
+    padding: 11% 14.5% 11%;
   }
 
-  .slide {
-    padding: 12px 22px 20px;
-    min-height: 520px;
+  .utility-bar {
+    gap: 7px;
   }
 
-  .slider-footer {
-    padding: 12px 20px 20px;
+  .util-btn {
+    flex: 1 1 calc(50% - 8px);
+    padding: 9px 10px;
+    font-size: 0.75rem;
   }
+}
 
-  .export-layout {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  #cardPreviewCanvas {
-    max-width: 210px;
-  }
-
-  .action-row {
-    flex-direction: column;
-  }
-
-  .action-row .gold-btn {
-    width: 100%;
+@media (prefers-reduced-motion: reduce) {
+  .invitation-card {
+    animation: none;
+    transform: none !important;
   }
 }
