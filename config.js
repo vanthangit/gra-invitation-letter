@@ -69,11 +69,10 @@ window.INVITATION_CONFIG = {
   ],
 
   music: {
-    // "See You Again" — Wiz Khalifa ft. Charlie Puth (bắt đầu ngay điệp khúc tại giây thứ 9)
-    // Muốn đổi bài khác: thay youtubeId & startSeconds (VD "Tạm biệt nhé": youtubeId: "6dbUgMD1vxU", startSeconds: 56)
-    youtubeId: "RgKAFK5djSk",
-    startSeconds: 9,
-    title: "See You Again",
+    // "Unwritten" — Natasha Bedingfield (vào thẳng điệp khúc "Feel the rain on your skin / Today is where your book begins")
+    youtubeId: "b7k0a5hYnSI",
+    startSeconds: 48,
+    title: "Unwritten",
     // Hoặc chép file MP3 vào assets/ rồi điền đường dẫn (VD: "assets/music.mp3")
     customAudioUrl: ""
   }
