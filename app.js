@@ -7,18 +7,19 @@
   const $ = (id) => document.getElementById(id);
 
   // =========================================================================
-  // 1. HYDRATE PAGE CONTENT FROM config.js + OPTIONAL ?to= PERSONALIZATION
+  // 1. HYDRATE CONTENT FROM config.js + OPTIONAL ?to= PERSONALIZATION
   // =========================================================================
   const params = new URLSearchParams(window.location.search);
   const customRecipient = (params.get("to") || params.get("guest") || "").trim();
   const activeRecipient = customRecipient || cfg.greeting.defaultRecipient;
 
   function hydrateContent() {
-    $("heroStudentId").textContent = `MSSV · ${cfg.graduate.studentId}`;
-    $("graduateName").textContent = cfg.graduate.fullName;
-    $("graduateMajor").textContent = cfg.graduate.major;
-    $("graduateFaculty").textContent = cfg.graduate.faculty;
-    $("graduateUniversity").textContent = cfg.graduate.university;
+    $("coverUniversity").textContent = cfg.graduate.universityFull.toUpperCase();
+    $("coverName").textContent = cfg.graduate.fullName;
+    $("coverMeta").textContent = `${cfg.graduate.major} · ${cfg.graduate.faculty}`;
+    $("coverDate").textContent = cfg.event.dateDisplay;
+    $("coverSession").textContent = cfg.event.session;
+    $("coverVenue").textContent = cfg.event.venue;
 
     $("greetingPrefix").textContent = cfg.greeting.prefix;
     $("recipientName").textContent = activeRecipient;
@@ -32,28 +33,22 @@
     });
     $("letterSignoff").textContent = cfg.greeting.signOff;
 
-    // Event metadata
-    $("eventBatchBadge").textContent = cfg.event.batch;
+    $("quoteText").textContent = cfg.quote.text;
+    $("quoteCaption").textContent = cfg.quote.caption;
+
     $("eventDateTime").textContent = `${cfg.event.dateDisplay} · ${cfg.event.session}`;
     $("eventTimeNote").textContent = cfg.event.timeNote;
     $("eventVenue").textContent = cfg.event.venue;
     $("eventAddress").textContent = cfg.event.address;
     $("eventMeetupNote").textContent = cfg.event.meetupNote;
 
-    // Quote
-    $("quoteText").textContent = `“${cfg.quote.text}”`;
-    $("quoteSignature").textContent = cfg.graduate.fullName;
-    $("quoteCaption").textContent = cfg.quote.caption;
-
-    // Google Maps & Calendar links
     $("googleMapsLink").href = cfg.event.mapsUrl;
     $("googleCalLink").href = buildGoogleCalendarUrl();
 
-    // Optional contact links if configured
     if (cfg.graduate.phone) {
       const phoneLink = $("contactPhoneLink");
       phoneLink.href = `tel:${cfg.graduate.phone.replace(/\s+/g, "")}`;
-      $("contactPhoneText").textContent = `Gọi ${cfg.graduate.shortName} (${cfg.graduate.phone})`;
+      $("contactPhoneText").textContent = `Gọi ${cfg.graduate.shortName}`;
       phoneLink.classList.remove("hidden");
     }
     if (cfg.graduate.zaloUrl) {
@@ -62,59 +57,103 @@
       zaloLink.classList.remove("hidden");
     }
 
-    // Pipeline Journey
-    renderPipeline();
-  }
-
-  function renderPipeline() {
-    const track = $("pipelineTrack");
-    track.innerHTML = "";
-
-    cfg.pipeline.forEach((item) => {
-      const isDeploy = item.status === "deploy";
-      const node = document.createElement("article");
-      node.className = `pipeline-node${isDeploy ? " pipeline-node-deploy" : ""}`;
-      node.setAttribute("role", "listitem");
-
-      node.innerHTML = `
-        <div class="node-top">
-          <span class="node-stage">${item.step}. ${item.stage}</span>
-          <span class="node-year">${item.year}</span>
-        </div>
-        <h3 class="node-title">${item.title}</h3>
-        <p class="node-desc">${item.desc}</p>
-        <div class="node-footer">
-          <span>${isDeploy ? "★ READY TO DEPLOY" : "✓ COMPLETED"}</span>
-        </div>
-      `;
-      track.appendChild(node);
-    });
+    if (customRecipient) {
+      $("cardRecipientInput").value = customRecipient;
+    }
   }
 
   // =========================================================================
-  // 2. LIVE COUNTDOWN & 2022->2027 JOURNEY PROGRESS
+  // 2. SLIDER NAVIGATION (ARROWS, DOTS, SWIPE, KEYBOARD)
+  // =========================================================================
+  const totalSlides = 4;
+  let currentSlide = 0;
+
+  function goToSlide(index) {
+    currentSlide = Math.max(0, Math.min(totalSlides - 1, index));
+    $("sliderTrack").style.transform = `translateX(-${currentSlide * 100}%)`;
+    $("slideCounter").textContent = `0${currentSlide + 1} / 0${totalSlides}`;
+
+    const isFirst = currentSlide === 0;
+    const isLast = currentSlide === totalSlides - 1;
+
+    $("prevSlideBtn").disabled = isFirst;
+    $("nextSlideBtn").disabled = isLast;
+    $("mobilePrevBtn").disabled = isFirst;
+    $("mobileNextBtn").disabled = isLast;
+
+    document.querySelectorAll("#sliderDots .dot").forEach((dot, i) => {
+      const active = i === currentSlide;
+      dot.classList.toggle("active", active);
+      dot.setAttribute("aria-selected", String(active));
+    });
+
+    if (currentSlide === totalSlides - 1) {
+      renderPreviewCard();
+    }
+  }
+
+  function initSlider() {
+    $("prevSlideBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
+    $("nextSlideBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
+    $("mobilePrevBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
+    $("mobileNextBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
+    $("openInvitationBtn").addEventListener("click", () => goToSlide(1));
+
+    document.querySelectorAll("#sliderDots .dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.slide);
+        if (!Number.isNaN(idx)) goToSlide(idx);
+      });
+    });
+
+    // Keyboard navigation (ignore when typing inside input)
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+      else if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+    });
+
+    // Touch swipe support
+    const viewport = $("sliderViewport");
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+
+    viewport.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+
+    viewport.addEventListener("touchend", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        if (dx < 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    goToSlide(0);
+  }
+
+  // =========================================================================
+  // 3. COUNTDOWN
   // =========================================================================
   const targetTime = new Date(cfg.event.dateISO).getTime();
-  const journeyStart = new Date("2022-09-05T00:00:00+07:00").getTime();
 
   function pad2(n) {
     return String(Math.max(0, Math.floor(n))).padStart(2, "0");
   }
 
   function updateCountdown() {
-    const now = Date.now();
-    const diff = targetTime - now;
-
-    // Progress percentage across the 2022 -> 2027 university journey
-    const rawPct = ((now - journeyStart) / (targetTime - journeyStart)) * 100;
-    const clampedPct = Math.max(0, Math.min(100, rawPct));
-    const pctStr = clampedPct >= 100 ? "100%" : `${clampedPct.toFixed(1)}%`;
-    $("journeyPercent").textContent = pctStr;
-    $("journeyProgressFill").style.width = `${clampedPct}%`;
-
+    const diff = targetTime - Date.now();
     if (diff <= 0) {
       $("countdownGrid").classList.add("hidden");
-      $("countdownCompletedBanner").classList.remove("hidden");
+      $("countdownDoneBanner").classList.remove("hidden");
       return;
     }
 
@@ -130,17 +169,14 @@
   }
 
   // =========================================================================
-  // 3. GOOGLE CALENDAR & .ICS DOWNLOAD
+  // 4. GOOGLE CALENDAR & .ICS DOWNLOAD
   // =========================================================================
   function formatUtcForCal(isoStr) {
     const d = new Date(isoStr);
-    const yyyy = d.getUTCFullYear();
-    const mm = pad2(d.getUTCMonth() + 1);
-    const dd = pad2(d.getUTCDate());
-    const hh = pad2(d.getUTCHours());
-    const mi = pad2(d.getUTCMinutes());
-    const ss = pad2(d.getUTCSeconds());
-    return `${yyyy}${mm}${dd}T${hh}${mi}${ss}Z`;
+    return (
+      `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}` +
+      `T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}Z`
+    );
   }
 
   function buildGoogleCalendarUrl() {
@@ -159,7 +195,8 @@
     const startUtc = formatUtcForCal(cfg.event.dateISO);
     const endUtc = formatUtcForCal(cfg.event.endISO);
     const nowUtc = formatUtcForCal(new Date().toISOString());
-    const escapeIcs = (s) => s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+    const escapeIcs = (s) =>
+      s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 
     const ics = [
       "BEGIN:VCALENDAR",
@@ -189,38 +226,12 @@
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 
-    showToast("Đã tải file lịch (.ics) — mở để thêm vào lịch của bạn!");
+    showToast("Đã tải file lịch (.ics)!");
   }
 
   // =========================================================================
-  // 4. LIGHT / DARK THEME TOGGLE
+  // 5. PNG CARD EXPORT & COPY LINK
   // =========================================================================
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    $("themeToggleLabel").textContent = theme === "dark" ? "Chế độ sáng" : "Chế độ tối";
-    try {
-      localStorage.setItem("gra-invitation-theme", theme);
-    } catch (_) {}
-  }
-
-  function initTheme() {
-    let saved = "light";
-    try {
-      const stored = localStorage.getItem("gra-invitation-theme");
-      if (stored === "dark" || stored === "light") saved = stored;
-    } catch (_) {}
-    applyTheme(saved);
-
-    $("themeToggleBtn").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-  }
-
-  // =========================================================================
-  // 5. PNG CARD EXPORT MODAL
-  // =========================================================================
-  let selectedCardTheme = "light";
   let renderTimer = null;
 
   function renderPreviewCard() {
@@ -228,57 +239,26 @@
     const recipient = $("cardRecipientInput").value.trim();
     if (window.CardExporter) {
       window.CardExporter.render(canvas, cfg, {
-        theme: selectedCardTheme,
         recipient: recipient || activeRecipient
       });
     }
-  }
-
-  function openExportModal() {
-    const currentPageTheme = document.documentElement.getAttribute("data-theme");
-    selectedCardTheme = currentPageTheme === "dark" ? "dark" : "light";
-    updateCardThemeButtons();
-
-    if (customRecipient && !$("cardRecipientInput").value) {
-      $("cardRecipientInput").value = customRecipient;
-    }
-
-    $("exportModal").classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-    renderPreviewCard();
-  }
-
-  function closeExportModal() {
-    $("exportModal").classList.add("hidden");
-    document.body.style.overflow = "";
-  }
-
-  function updateCardThemeButtons() {
-    document.querySelectorAll("#cardStyleSelect .seg-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.cardTheme === selectedCardTheme);
-    });
   }
 
   async function downloadPngCard() {
     const canvas = $("cardPreviewCanvas");
     const recipient = $("cardRecipientInput").value.trim();
     await window.CardExporter.render(canvas, cfg, {
-      theme: selectedCardTheme,
       recipient: recipient || activeRecipient
     });
 
     const link = document.createElement("a");
-    const suffix = selectedCardTheme === "dark" ? "TechDark" : "Light";
-    link.download = `Thiep-Tot-Nghiep-Nguyen-Van-Thang-${suffix}.png`;
+    link.download = "Thiep-Moi-Le-Tot-Nghiep-Nguyen-Van-Thang.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
 
-    showToast("Đã tải thiệp PNG sắc nét (1200×1600)!");
+    showToast("Đã tải thiệp ảnh PNG (1200×1600)!");
   }
 
-  // =========================================================================
-  // 6. COPY LINK & TOAST
-  // =========================================================================
   let toastTimeout = null;
   function showToast(message) {
     const toast = $("toast");
@@ -287,7 +267,7 @@
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
       toast.classList.add("hidden");
-    }, 2800);
+    }, 2600);
   }
 
   async function copyInvitationLink() {
@@ -305,44 +285,23 @@
       }
       showToast("Đã sao chép đường dẫn thiệp mời!");
     } catch (_) {
-      showToast("Không thể sao chép tự động — hãy copy link trên thanh địa chỉ.");
+      showToast("Hãy sao chép đường dẫn trực tiếp trên thanh địa chỉ.");
     }
   }
 
   // =========================================================================
-  // 7. WIRE EVENTS & INIT
+  // 6. INIT
   // =========================================================================
   function init() {
     hydrateContent();
-    initTheme();
+    initSlider();
     updateCountdown();
     setInterval(updateCountdown, 1000);
+    renderPreviewCard();
 
     $("downloadIcsBtn").addEventListener("click", downloadIcsFile);
-    $("copyLinkBtn").addEventListener("click", copyInvitationLink);
-
-    $("openExportTopBtn").addEventListener("click", openExportModal);
-    $("openExportCardBtn").addEventListener("click", openExportModal);
-    $("closeExportModalBtn").addEventListener("click", closeExportModal);
     $("downloadPngBtn").addEventListener("click", downloadPngCard);
-
-    $("exportModal").addEventListener("click", (e) => {
-      if (e.target === $("exportModal")) closeExportModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !$("exportModal").classList.contains("hidden")) {
-        closeExportModal();
-      }
-    });
-
-    document.querySelectorAll("#cardStyleSelect .seg-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedCardTheme = btn.dataset.cardTheme;
-        updateCardThemeButtons();
-        renderPreviewCard();
-      });
-    });
+    $("copyLinkBtn").addEventListener("click", copyInvitationLink);
 
     $("cardRecipientInput").addEventListener("input", () => {
       clearTimeout(renderTimer);

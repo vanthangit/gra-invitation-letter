@@ -1,424 +1,335 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thiệp Mời Lễ Tốt Nghiệp · Nguyễn Văn Thắng — HCM-UTE 2027</title>
   <meta
     name="description"
-    content="Thân mời Gia đình, Thầy Cô và các bạn đến chung vui tại Lễ Tốt Nghiệp của Nguyễn Văn Thắng — Ngành Kỹ thuật Dữ liệu, Khoa CNTT, HCM-UTE · Sáng Thứ Bảy 09/01/2027."
+    content="Trân trọng kính mời Gia đình, Thầy Cô và các bạn đến chung vui tại Lễ Tốt Nghiệp của Nguyễn Văn Thắng — HCM-UTE · Sáng Thứ Bảy, 09/01/2027."
   />
-  <meta property="og:title" content="Thiệp Mời Lễ Tốt Nghiệp · Nguyễn Văn Thắng (HCM-UTE)" />
+  <meta property="og:title" content="Thiệp Mời Lễ Tốt Nghiệp · Nguyễn Văn Thắng" />
   <meta
     property="og:description"
-    content="Ca 2 · Sáng Thứ Bảy, 09/01/2027 tại Hội trường lớn, HCM-UTE (01 Võ Văn Ngân, TP. Thủ Đức)."
+    content="Ca 2 · Sáng Thứ Bảy, 09/01/2027 · Hội trường lớn, HCM-UTE (01 Võ Văn Ngân, TP. Thủ Đức)."
   />
   <meta property="og:type" content="website" />
 
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2B5B'/%3E%3Cpath d='M32 16L10 27l22 11 22-11-22-11z' fill='%23EAB308'/%3E%3Cpath d='M18 33v10c0 4 6.3 7 14 7s14-3 14-7V33L32 40 18 33z' fill='%23FFFFFF'/%3E%3Ccircle cx='51' cy='41' r='3' fill='%2338BDF8'/%3E%3Cpath d='M51 28.5V39' stroke='%2338BDF8' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF4E6' stroke='%23C59B42' stroke-width='3'/%3E%3Cpath d='M32 17L10 28l22 11 22-11-22-11z' fill='%23C59B42'/%3E%3Cpath d='M18 34v9c0 4 6.3 7 14 7s14-3 14-7v-9L32 41 18 34z' fill='%239A7020'/%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-dot-grid" aria-hidden="true"></div>
-  <div class="bg-ambient-glow" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true"></div>
 
-  <div class="page-shell">
-    <!-- Top Utility Header -->
-    <header class="topbar">
-      <div class="topbar-brand">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="mono-label">GRADUATION_PIPELINE</span>
-        <span class="topbar-sep" aria-hidden="true">/</span>
-        <span class="mono-version">v2027.01</span>
+  <main class="invitation-stage">
+    <!-- Left / Right Desktop Navigation Arrows -->
+    <button id="prevSlideBtn" class="nav-arrow nav-prev" type="button" aria-label="Trang trước">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Main Invitation Slider Frame -->
+    <div class="slider-card" id="sliderCard">
+      <!-- Subtle Foil Corner Ornaments -->
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+
+      <!-- Top Progress / Slide Counter -->
+      <div class="card-topbar">
+        <span class="topbar-school">HCM-UTE · 2027</span>
+        <span class="topbar-page" id="slideCounter">01 / 04</span>
       </div>
 
-      <div class="topbar-actions">
-        <button id="themeToggleBtn" class="icon-pill-btn" type="button" aria-label="Chuyển giao diện Sáng / Tối">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <span id="themeToggleLabel">Chế độ tối</span>
-        </button>
+      <!-- Slides Viewport -->
+      <div class="slider-viewport" id="sliderViewport">
+        <div class="slider-track" id="sliderTrack">
 
-        <button id="openExportTopBtn" class="primary-pill-btn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Tải thiệp PNG</span>
-        </button>
-      </div>
-    </header>
+          <!-- ===============================================================
+               SLIDE 1: TRANG BÌA (COVER)
+               =============================================================== -->
+          <section class="slide slide-cover" aria-label="Trang bìa thiệp mời">
+            <div class="slide-inner cover-inner">
+              <div class="crest-ornament" aria-hidden="true">
+                <svg viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M48 8L10 26L48 44L86 26L48 8Z" stroke="url(#goldGrad)" stroke-width="2.2" fill="url(#goldSoft)"/>
+                  <path d="M26 35V48C26 53 35.8 57 48 57C60.2 57 70 53 70 48V35" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M80 29V45" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="80" cy="48" r="3" fill="#C59B42"/>
+                  <defs>
+                    <linearGradient id="goldGrad" x1="10" y1="8" x2="86" y2="57" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#A87A24"/>
+                      <stop offset="0.5" stop-color="#DFBA62"/>
+                      <stop offset="1" stop-color="#9A6D1C"/>
+                    </linearGradient>
+                    <linearGradient id="goldSoft" x1="10" y1="8" x2="86" y2="44" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#D4AF37" stop-opacity="0.22"/>
+                      <stop offset="1" stop-color="#A87A24" stop-opacity="0.06"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
 
-    <!-- Main Tech Bento Grid -->
-    <main class="bento-grid">
-      <!-- CARD 1: HERO & INVITATION LETTER (8 cols) -->
-      <section class="bento-card card-hero" aria-label="Lời mời tốt nghiệp">
-        <div class="hero-top-row">
-          <div class="status-badge">
-            <span class="pulse-ring" aria-hidden="true"></span>
-            <span class="mono-text">PIPELINE SUCCEEDED · CLASS OF 2027</span>
-          </div>
-          <span class="mono-meta" id="heroStudentId">MSSV · 22133054</span>
-        </div>
+              <p class="kicker-school" id="coverUniversity">TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT TP.HCM</p>
+              <p class="script-accent">Trân trọng kính mời</p>
 
-        <div class="hero-identity">
-          <div class="emblem-frame" aria-hidden="true">
-            <div class="emblem-inner">
-              <svg class="emblem-svg" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Subtle data mesh rings -->
-                <circle cx="44" cy="44" r="36" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="3 4"/>
-                <!-- Data pipeline nodes -->
-                <circle cx="16" cy="56" r="3" fill="#38BDF8"/>
-                <circle cx="72" cy="56" r="3" fill="#38BDF8"/>
-                <path d="M19 56H28M60 56H69" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
-                <!-- Graduation cap -->
-                <path d="M44 20L15 34L44 48L73 34L44 20Z" fill="#EAB308"/>
-                <path d="M26 42.5V54.5C26 59.5 34 63.5 44 63.5C54 63.5 62 59.5 62 54.5V42.5L44 51.5L26 42.5Z" fill="#F8FAFC"/>
-                <!-- Tassel -->
-                <path d="M67 37V50" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="67" cy="52" r="3.5" fill="#FACC15"/>
-              </svg>
-              <span class="emblem-code mono-text">DE · 27</span>
+              <h1 class="cover-title">LỄ TỐT NGHIỆP</h1>
+              <p class="cover-subtitle">GRADUATION INVITATION · CLASS OF 2027</p>
+
+              <div class="gold-divider" aria-hidden="true">
+                <span></span><i>✦</i><span></span>
+              </div>
+
+              <h2 class="graduate-name" id="coverName">Nguyễn Văn Thắng</h2>
+              <p class="graduate-meta" id="coverMeta">Kỹ thuật Dữ liệu · Khoa Công nghệ Thông tin</p>
+
+              <div class="cover-date-box">
+                <span class="cover-date-day" id="coverDate">Thứ Bảy, 09/01/2027</span>
+                <span class="cover-date-sep" aria-hidden="true">·</span>
+                <span class="cover-date-session" id="coverSession">Ca 2 · Buổi sáng</span>
+                <p class="cover-venue" id="coverVenue">Hội trường lớn, HCM-UTE</p>
+              </div>
+
+              <button id="openInvitationBtn" class="gold-btn gold-btn-primary cover-cta" type="button">
+                <span>Mở Thiệp Mời</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
             </div>
-            <span class="avatar-tag mono-text">K22</span>
-          </div>
+          </section>
 
-          <div class="hero-titles">
-            <p class="eyebrow-text">THIỆP MỜI LỄ TỐT NGHIỆP</p>
-            <h1 id="graduateName">Nguyễn Văn Thắng</h1>
-            <div class="meta-chips" id="metaChips">
-              <span class="chip chip-accent">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
-                <span id="graduateMajor">Kỹ thuật Dữ liệu</span>
-              </span>
-              <span class="chip">
-                <span id="graduateFaculty">Khoa Công nghệ Thông tin</span>
-              </span>
-              <span class="chip chip-navy">
-                <span id="graduateUniversity">HCM-UTE</span>
-              </span>
+          <!-- ===============================================================
+               SLIDE 2: THƯ MỜI & LỜI TRI ÂN
+               =============================================================== -->
+          <section class="slide slide-letter" aria-label="Lời mời và lời cảm ơn">
+            <div class="slide-inner letter-inner">
+              <p class="section-eyebrow">LỜI MỜI TRÂN TRỌNG</p>
+              <h2 class="section-heading">Thư Mời Dự Lễ</h2>
+
+              <div class="gold-divider gold-divider-sm" aria-hidden="true">
+                <span></span><i>✦</i><span></span>
+              </div>
+
+              <div class="letter-card-box">
+                <p class="letter-salutation">
+                  <span id="greetingPrefix">Thân gửi</span>
+                  <strong id="recipientName">Gia đình, Thầy Cô và những người bạn đáng quý</strong>,
+                </p>
+                <div id="letterParagraphs" class="letter-paragraphs"></div>
+                <p class="letter-signoff" id="letterSignoff">Hẹn gặp mọi người tại HCM-UTE!</p>
+              </div>
+
+              <blockquote class="quote-box">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <p id="quoteText"></p>
+                <footer id="quoteCaption">Nguyễn Văn Thắng · HCM-UTE</footer>
+              </blockquote>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <div class="letter-divider" aria-hidden="true">
-          <span class="mono-text">INVITATION_MESSAGE.MD</span>
-        </div>
+          <!-- ===============================================================
+               SLIDE 3: THỜI GIAN, ĐẾM NGƯỢC & ĐỊA ĐIỂM
+               =============================================================== -->
+          <section class="slide slide-details" aria-label="Thời gian và địa điểm tổ chức">
+            <div class="slide-inner details-inner">
+              <p class="section-eyebrow">THÔNG TIN SỰ KIỆN</p>
+              <h2 class="section-heading">Thời Gian &amp; Địa Điểm</h2>
 
-        <article class="letter-body">
-          <p class="letter-salutation">
-            <span id="greetingPrefix">Thân gửi</span>
-            <strong id="recipientName">Gia đình, Thầy Cô và những người bạn đáng quý</strong>,
-          </p>
-          <div id="letterParagraphs" class="letter-paragraphs"></div>
-          <p class="letter-signoff" id="letterSignoff">Hẹn gặp mọi người tại HCM-UTE!</p>
-        </article>
-      </section>
+              <div class="gold-divider gold-divider-sm" aria-hidden="true">
+                <span></span><i>✦</i><span></span>
+              </div>
 
-      <!-- RIGHT COLUMN STACK (4 cols): COUNTDOWN + CARD EXPORT -->
-      <div class="bento-stack">
-        <!-- CARD 2: COUNTDOWN -->
-        <section class="bento-card card-countdown" aria-label="Đếm ngược đến ngày tốt nghiệp">
-          <div class="card-header-compact">
-            <span class="mono-kicker">COUNTDOWN TO DEPLOY</span>
-            <span class="date-pill mono-text" id="countdownDateBadge">09.01.2027</span>
-          </div>
+              <!-- Countdown -->
+              <div class="countdown-strip" id="countdownGrid" role="timer" aria-live="off">
+                <div class="cd-item">
+                  <span class="cd-num" id="cdDays">00</span>
+                  <span class="cd-label">Ngày</span>
+                </div>
+                <div class="cd-item">
+                  <span class="cd-num" id="cdHours">00</span>
+                  <span class="cd-label">Giờ</span>
+                </div>
+                <div class="cd-item">
+                  <span class="cd-num" id="cdMinutes">00</span>
+                  <span class="cd-label">Phút</span>
+                </div>
+                <div class="cd-item">
+                  <span class="cd-num" id="cdSeconds">00</span>
+                  <span class="cd-label">Giây</span>
+                </div>
+              </div>
 
-          <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="off">
-            <div class="time-cell">
-              <span class="time-value mono-text" id="cdDays">00</span>
-              <span class="time-unit">Ngày</span>
+              <div id="countdownDoneBanner" class="done-banner hidden">
+                Lễ Tốt Nghiệp đã chính thức diễn ra — Chúc mừng cột mốc mới!
+              </div>
+
+              <!-- Info Rows -->
+              <div class="info-list">
+                <div class="info-item">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                  </div>
+                  <div class="info-body">
+                    <span class="info-label">Thời gian dự lễ</span>
+                    <p class="info-title" id="eventDateTime">Thứ Bảy, 09/01/2027 · Ca 2 · Buổi sáng</p>
+                    <p class="info-desc" id="eventTimeNote"></p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="info-body">
+                    <span class="info-label">Địa điểm tổ chức</span>
+                    <p class="info-title" id="eventVenue">Hội trường lớn, HCM-UTE</p>
+                    <p class="info-desc" id="eventAddress"></p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </div>
+                  <div class="info-body">
+                    <span class="info-label">Chụp ảnh kỷ niệm</span>
+                    <p class="info-desc info-desc-main" id="eventMeetupNote"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Action Buttons -->
+              <div class="action-row">
+                <a id="googleCalLink" class="gold-btn gold-btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Google Calendar</span>
+                </a>
+                <button id="downloadIcsBtn" class="gold-btn gold-btn-outline" type="button">
+                  <span>Lưu lịch (.ics)</span>
+                </button>
+                <a id="googleMapsLink" class="gold-btn gold-btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Chỉ đường Maps</span>
+                </a>
+                <a id="contactPhoneLink" class="gold-btn gold-btn-outline hidden" href="#">
+                  <span id="contactPhoneText">Gọi Thắng</span>
+                </a>
+                <a id="contactZaloLink" class="gold-btn gold-btn-outline hidden" href="#" target="_blank" rel="noopener noreferrer">
+                  <span>Nhắn Zalo</span>
+                </a>
+              </div>
             </div>
-            <div class="time-cell">
-              <span class="time-value mono-text" id="cdHours">00</span>
-              <span class="time-unit">Giờ</span>
+          </section>
+
+          <!-- ===============================================================
+               SLIDE 4: LƯU THIỆP ẢNH PNG & CHIA SẺ
+               =============================================================== -->
+          <section class="slide slide-export" aria-label="Tải thiệp ảnh và chia sẻ">
+            <div class="slide-inner export-inner">
+              <p class="section-eyebrow">LƯU GIỮ &amp; GỬI TẶNG</p>
+              <h2 class="section-heading">Tải Thiệp Ảnh &amp; Chia Sẻ</h2>
+
+              <div class="gold-divider gold-divider-sm" aria-hidden="true">
+                <span></span><i>✦</i><span></span>
+              </div>
+
+              <div class="export-layout">
+                <div class="export-preview-box">
+                  <canvas id="cardPreviewCanvas" width="1200" height="1600" aria-label="Xem trước thiệp ảnh tốt nghiệp"></canvas>
+                </div>
+
+                <div class="export-controls">
+                  <p class="export-desc">
+                    Tải bản thiệp ảnh vàng gold độ phân giải cao (kèm mã QR chỉ đường HCM-UTE) để gửi trực tiếp qua Zalo hoặc đăng Facebook.
+                  </p>
+
+                  <div class="field-group">
+                    <label for="cardRecipientInput" class="field-label">Tên người nhận trên thiệp ảnh <span>(tuỳ chọn)</span></label>
+                    <input
+                      id="cardRecipientInput"
+                      class="gold-input"
+                      type="text"
+                      placeholder="Mặc định: Gia đình, Thầy Cô & các bạn"
+                      maxlength="60"
+                    />
+                  </div>
+
+                  <button id="downloadPngBtn" class="gold-btn gold-btn-primary btn-full" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Tải Thiệp Ảnh (PNG)</span>
+                  </button>
+
+                  <button id="copyLinkBtn" class="gold-btn gold-btn-outline btn-full" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    <span>Sao chép link thiệp</span>
+                  </button>
+
+                  <p class="export-closing">Rất hân hạnh được đón tiếp mọi người!</p>
+                </div>
+              </div>
             </div>
-            <div class="time-cell">
-              <span class="time-value mono-text" id="cdMinutes">00</span>
-              <span class="time-unit">Phút</span>
-            </div>
-            <div class="time-cell">
-              <span class="time-value mono-text" id="cdSeconds">00</span>
-              <span class="time-unit">Giây</span>
-            </div>
-          </div>
+          </section>
 
-          <div id="countdownCompletedBanner" class="completed-banner hidden">
-            🎓 Chúc mừng ngày Lễ Tốt Nghiệp đã chính thức diễn ra!
-          </div>
-
-          <div class="progress-block">
-            <div class="progress-meta">
-              <span class="mono-text">PROGRESS 2022 → 2027</span>
-              <span class="mono-text progress-pct" id="journeyPercent">99.2%</span>
-            </div>
-            <div class="progress-track" aria-hidden="true">
-              <div class="progress-fill" id="journeyProgressFill" style="width: 99.2%"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- CARD 3: PNG EXPORT & QUICK SHARE -->
-        <section class="bento-card card-export-cta" aria-label="Xuất thiệp mời dạng ảnh">
-          <div class="card-header-compact">
-            <span class="mono-kicker">EXPORT · IMAGE CARD</span>
-            <span class="format-badge mono-text">PNG · 3:4 HD</span>
-          </div>
-
-          <div class="export-copy">
-            <h2>Bản thiệp ảnh sắc nét</h2>
-            <p>
-              Xuất thiệp độ phân giải cao (kèm mã QR chỉ đường HCM-UTE) để gửi Zalo cho người lớn tuổi hoặc đăng Facebook.
-            </p>
-          </div>
-
-          <div class="export-cta-actions">
-            <button id="openExportCardBtn" class="btn btn-primary btn-full" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span>Xem trước & Tải thiệp PNG</span>
-            </button>
-
-            <button id="copyLinkBtn" class="btn btn-secondary btn-full" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-              </svg>
-              <span id="copyLinkText">Sao chép đường dẫn thiệp</span>
-            </button>
-          </div>
-        </section>
-      </div>
-
-      <!-- CARD 4: THE DATA PIPELINE JOURNEY (12 cols) -->
-      <section class="bento-card card-pipeline" aria-label="Hành trình đại học 2022 đến 2027">
-        <div class="section-header">
-          <div>
-            <span class="mono-kicker">DATA_JOURNEY.DAG · 2022 → 2027</span>
-            <h2>Hành trình Kỹ thuật Dữ liệu tại HCM-UTE</h2>
-          </div>
-          <div class="pipeline-summary mono-text">
-            <span class="check-pill">✓ 4/4 STAGES READY</span>
-          </div>
-        </div>
-
-        <div class="pipeline-track" id="pipelineTrack" role="list">
-          <!-- Rendered from config.js -->
-        </div>
-      </section>
-
-      <!-- CARD 5: EVENT DETAILS, CALENDAR & MAPS (7 cols) -->
-      <section class="bento-card card-event" aria-label="Thông tin thời gian và địa điểm">
-        <div class="section-header">
-          <div>
-            <span class="mono-kicker">EVENT_METADATA · HCM-UTE</span>
-            <h2>Thông tin buổi lễ</h2>
-          </div>
-          <span class="session-badge" id="eventBatchBadge">Đợt tháng 1, 2027</span>
-        </div>
-
-        <div class="event-details-list">
-          <div class="detail-row">
-            <div class="detail-icon detail-icon-navy" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </div>
-            <div class="detail-content">
-              <span class="detail-label">Thời gian dự lễ</span>
-              <p class="detail-primary" id="eventDateTime">Thứ Bảy, 09/01/2027 · Ca 2 (Buổi sáng)</p>
-              <p class="detail-note" id="eventTimeNote"></p>
-            </div>
-          </div>
-
-          <div class="detail-row">
-            <div class="detail-icon detail-icon-cyan" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </div>
-            <div class="detail-content">
-              <span class="detail-label">Địa điểm tổ chức</span>
-              <p class="detail-primary" id="eventVenue">Hội trường lớn, HCM-UTE</p>
-              <p class="detail-note" id="eventAddress">01 Võ Văn Ngân, P. Linh Chiểu, TP. Thủ Đức, TP.HCM</p>
-            </div>
-          </div>
-
-          <div class="detail-row">
-            <div class="detail-icon detail-icon-gold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                <circle cx="12" cy="13" r="4"></circle>
-              </svg>
-            </div>
-            <div class="detail-content">
-              <span class="detail-label">Hẹn gặp & Chụp ảnh kỷ niệm</span>
-              <p class="detail-note detail-note-strong" id="eventMeetupNote"></p>
-            </div>
-          </div>
-        </div>
-
-        <div class="event-actions">
-          <a id="googleCalLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-              <path d="M12 14v4M10 16h4"></path>
-            </svg>
-            <span>Google Calendar</span>
-          </a>
-
-          <button id="downloadIcsBtn" class="btn btn-secondary" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Lưu lịch (.ics)</span>
-          </button>
-
-          <a id="googleMapsLink" class="btn btn-accent" href="#" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
-            </svg>
-            <span>Chỉ đường Google Maps</span>
-          </a>
-
-          <a id="contactPhoneLink" class="btn btn-secondary hidden" href="#">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-            </svg>
-            <span id="contactPhoneText">Gọi Thắng</span>
-          </a>
-
-          <a id="contactZaloLink" class="btn btn-secondary hidden" href="#" target="_blank" rel="noopener noreferrer">
-            <span>Nhắn Zalo</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- CARD 6: QUOTE & GRATITUDE (5 cols) -->
-      <section class="bento-card card-quote" aria-label="Câu nói tâm đắc">
-        <div class="quote-bg-mark" aria-hidden="true">“</div>
-        <div class="card-header-compact">
-          <span class="mono-kicker quote-kicker">GRATITUDE_LOG // SLIDE QUOTE</span>
-        </div>
-
-        <blockquote class="quote-text" id="quoteText"></blockquote>
-
-        <div class="quote-footer">
-          <div class="quote-author">
-            <span class="quote-signature" id="quoteSignature">Nguyễn Văn Thắng</span>
-            <span class="quote-caption" id="quoteCaption">Thông điệp trên Slide Lễ Tốt Nghiệp · HCM-UTE</span>
-          </div>
-          <span class="quote-badge mono-text">09 · 01 · 2027</span>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <p>
-        <span class="mono-text">HCM-UTE · DATA ENGINEERING · CLASS OF 2027</span>
-        <span class="footer-sep">·</span>
-        <span>Hân hạnh được đón tiếp mọi người tại buổi lễ!</span>
-      </p>
-    </footer>
-  </div>
-
-  <!-- Export PNG Modal -->
-  <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <span class="mono-kicker">PNG CARD GENERATOR · 1200 × 1600 PX</span>
-          <h3 id="exportModalTitle">Xuất thiệp mời dạng ảnh</h3>
-        </div>
-        <button id="closeExportModalBtn" class="modal-close-btn" type="button" aria-label="Đóng cửa sổ">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-controls">
-          <div class="control-group">
-            <label for="cardStyleSelect" class="control-label">Phong cách thiệp ảnh</label>
-            <div class="segmented-control" id="cardStyleSelect" role="radiogroup" aria-label="Chọn giao diện thiệp ảnh">
-              <button type="button" class="seg-btn active" data-card-theme="light">Bản Sáng (Trang trọng)</button>
-              <button type="button" class="seg-btn" data-card-theme="dark">Bản Tối (Tech)</button>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <label for="cardRecipientInput" class="control-label">
-              Tên người nhận trên thiệp ảnh <span class="label-hint">(tùy chọn)</span>
-            </label>
-            <input
-              id="cardRecipientInput"
-              class="text-input"
-              type="text"
-              placeholder="Mặc định: Gia đình, Thầy Cô và các bạn"
-              maxlength="60"
-            />
-          </div>
-
-          <div class="modal-tip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <span>Ảnh được xuất ở chuẩn 3:4 sắc nét kèm mã QR quét trực tiếp tới Google Maps HCM-UTE, rất tiện gửi Zalo hoặc đăng Facebook.</span>
-          </div>
-
-          <button id="downloadPngBtn" class="btn btn-primary btn-full btn-lg" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Tải thiệp PNG về máy</span>
-          </button>
-        </div>
-
-        <div class="modal-preview-wrap">
-          <canvas id="cardPreviewCanvas" width="1200" height="1600" aria-label="Xem trước thiệp mời dạng ảnh"></canvas>
         </div>
       </div>
+
+      <!-- Bottom Slider Navigation Bar -->
+      <nav class="slider-footer" aria-label="Điều hướng các trang thiệp">
+        <button id="mobilePrevBtn" class="mini-nav-btn" type="button" aria-label="Trang trước">← Trước</button>
+
+        <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Chọn trang thiệp">
+          <button type="button" class="dot active" role="tab" aria-selected="true" aria-label="Trang 1: Trang bìa" data-slide="0"></button>
+          <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Trang 2: Thư mời" data-slide="1"></button>
+          <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Trang 3: Thời gian và địa điểm" data-slide="2"></button>
+          <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Trang 4: Tải thiệp ảnh" data-slide="3"></button>
+        </div>
+
+        <button id="mobileNextBtn" class="mini-nav-btn" type="button" aria-label="Trang tiếp">Tiếp →</button>
+      </nav>
     </div>
-  </div>
 
-  <!-- Toast Notification -->
+    <button id="nextSlideBtn" class="nav-arrow nav-next" type="button" aria-label="Trang tiếp theo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </main>
+
+  <p class="swipe-hint" id="swipeHint">Vuốt ngang hoặc bấm mũi tên để lật từng trang thiệp</p>
+
+  <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>
