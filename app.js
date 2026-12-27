@@ -358,7 +358,7 @@
   // =========================================================================
   function setMusicUi(playing, mode) {
     const activeMode = mode || (player && player.getMode && player.getMode());
-    const title = activeMode === "synth" ? "Nhạc nền" : ((cfg.music && cfg.music.title) || "Nhạc nền");
+    const title = activeMode === "ballad" ? "Nhạc nền" : ((cfg.music && cfg.music.title) || "Nhạc nền");
     $("musicToggleBtn").classList.toggle("playing", !!playing);
     $("musicToggleBtn").setAttribute("aria-pressed", String(!!playing));
     $("musicBtnText").textContent = playing ? title : "Phát nhạc";
@@ -368,8 +368,8 @@
     if (!window.GraduationMusic) return;
     player = window.GraduationMusic.create(cfg.music, setMusicUi);
     setMusicUi(false);
-    $("musicToggleBtn").addEventListener("click", async () => {
-      await player.toggle();
+    $("musicToggleBtn").addEventListener("click", () => {
+      player.toggle();
     });
   }
 
