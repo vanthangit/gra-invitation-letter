@@ -106,6 +106,7 @@
     const cfg = musicConfig || {};
     const customUrl = (cfg.customAudioUrl || "").trim();
     const youtubeId = (cfg.youtubeId || "").trim();
+    const startSeconds = Math.max(0, Number(cfg.startSeconds) || 0);
     const synth = createSynthFallback();
 
     let mode = customUrl ? "audio" : (youtubeId ? "youtube" : "synth");
@@ -167,7 +168,8 @@
           modestbranding: 1,
           playsinline: 1,
           playlist: youtubeId,
-          rel: 0
+          rel: 0,
+          start: startSeconds
         };
         if (location.protocol === "http:" || location.protocol === "https:") {
           playerVars.origin = location.origin;
@@ -184,6 +186,7 @@
               if (wantPlay && mode === "youtube") {
                 try {
                   e.target.unMute();
+                  if (startSeconds > 0) e.target.seekTo(startSeconds, true);
                   e.target.playVideo();
                 } catch (_) {
                   switchToSynthFallback();
@@ -201,7 +204,10 @@
               } else if (e.data === window.YT.PlayerState.PAUSED) {
                 notify(false);
               } else if (e.data === window.YT.PlayerState.ENDED) {
-                try { e.target.playVideo(); } catch (_) {}
+                try {
+                  if (startSeconds > 0) e.target.seekTo(startSeconds, true);
+                  e.target.playVideo();
+                } catch (_) {}
               }
             },
             onError: () => {
@@ -257,6 +263,9 @@
           try {
             ytPlayer.unMute();
             ytPlayer.setVolume(65);
+            if (startSeconds > 0 && ytPlayer.getCurrentTime && ytPlayer.getCurrentTime() < startSeconds) {
+              ytPlayer.seekTo(startSeconds, true);
+            }
             ytPlayer.playVideo();
             notify(true);
             return true;

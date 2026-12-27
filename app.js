@@ -6,7 +6,6 @@
 
   const $ = (id) => document.getElementById(id);
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const STORAGE_KEY = "gra-invitation-guest";
 
   let guestName = "";
   let player = null;
@@ -21,30 +20,34 @@
   // =========================================================================
   function initGate() {
     const params = new URLSearchParams(window.location.search);
-    let preset = (params.get("to") || "").trim();
-    if (!preset) {
-      try { preset = localStorage.getItem(STORAGE_KEY) || ""; } catch (_) {}
-    }
-    $("guestName").value = preset;
+    const preset = (params.get("to") || "").trim();
+    const input = $("guestName");
+    input.value = preset;
+
+    // Clear input cleanly on browser back/refresh (including Safari BFCache)
+    window.addEventListener("pageshow", () => {
+      if (document.body.classList.contains("is-locked")) {
+        input.value = preset;
+      }
+    });
 
     $("gateForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const value = $("guestName").value.trim().replace(/\s+/g, " ");
+      const value = input.value.trim().replace(/\s+/g, " ");
       if (!value) {
         $("gateError").textContent = "Bạn nhập tên giúp Thắng nhé";
-        $("guestName").focus();
+        input.focus();
         return;
       }
       $("gateError").textContent = "";
       openInvitation(value);
     });
 
-    if (!preset) setTimeout(() => $("guestName").focus(), 850);
+    if (!preset) setTimeout(() => input.focus(), 850);
   }
 
   function openInvitation(name) {
     guestName = name;
-    try { localStorage.setItem(STORAGE_KEY, name); } catch (_) {}
 
     applyName();
 
@@ -139,7 +142,7 @@
     autoRollActive = true;
     $("skipRollBtn").classList.remove("hidden");
 
-    const SPEED = 78; // px per second — calm, comfortable reading speed
+    const SPEED = 148; // px per second — brisk, smooth reading pace
     let lastTime = 0;
 
     function step(now) {
@@ -157,18 +160,18 @@
         return;
       }
 
-      // Gentle deceleration in the final 240px as the invitation card centers
-      const easeFactor = remaining < 240 ? Math.max(0.22, remaining / 240) : 1;
+      // Gentle deceleration in the final 220px as the invitation card centers
+      const easeFactor = remaining < 220 ? Math.max(0.24, remaining / 220) : 1;
       window.scrollBy(0, SPEED * easeFactor * dt);
       autoRollRaf = requestAnimationFrame(step);
     }
 
-    // Brief 0.6s pause at top header before rolling smoothly
+    // Brief 0.3s beat at top header before rolling smoothly
     setTimeout(() => {
       if (autoRollActive) {
         autoRollRaf = requestAnimationFrame(step);
       }
-    }, 600);
+    }, 300);
   }
 
   function initAutoRollControls() {
@@ -383,12 +386,60 @@
     toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
   }
 
+  function renderContact() {
+    const c = cfg.contact;
+    if (!c) return;
+    const links = [];
+
+    if (c.phone && c.phone.trim()) {
+      const clean = c.phone.trim();
+      links.push({
+        href: `tel:${clean.replace(/\s+/g, "")}`,
+        label: clean,
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>'
+      });
+    }
+    if (c.zaloUrl && c.zaloUrl.trim()) {
+      links.push({
+        href: c.zaloUrl.trim(),
+        label: "Zalo",
+        external: true,
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>'
+      });
+    }
+    if (c.email && c.email.trim()) {
+      const email = c.email.trim();
+      links.push({
+        href: `mailto:${email}`,
+        label: email,
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>'
+      });
+    }
+
+    if (!links.length) return;
+    const wrap = $("contactLinks");
+    wrap.innerHTML = "";
+    links.forEach((item) => {
+      const a = document.createElement("a");
+      a.className = "contact-link";
+      a.href = item.href;
+      if (item.external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      a.innerHTML = `${item.icon}<span>${item.label}</span>`;
+      wrap.appendChild(a);
+    });
+    $("contactBar").classList.remove("hidden");
+  }
+
   // =========================================================================
   // INIT
   // =========================================================================
   $("quoteText").textContent = `“${cfg.message.quote}”`;
   $("googleMapsLink").href = cfg.event.mapsUrl;
   $("downloadPngBtn").addEventListener("click", downloadPng);
+  renderContact();
 
   initMusic();
   initGate();

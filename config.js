@@ -13,6 +13,13 @@ window.INVITATION_CONFIG = {
     university: "HCM-UTE"
   },
 
+  // Thông tin liên hệ hiển thị gọn bên dưới thiệp (điền SĐT / link Zalo của bạn nếu muốn hiển thị thêm)
+  contact: {
+    phone: "",
+    zaloUrl: "",
+    email: "nvthangforwork@gmail.com"
+  },
+
   event: {
     weekday: "Thứ Bảy",
     datePiped: "09 | 01 | 2027",
@@ -62,10 +69,12 @@ window.INVITATION_CONFIG = {
   ],
 
   music: {
-    // Bài hát tiếng Việt mặc định: "Tạm biệt nhé" — Lynk Lee ft. Phúc Bằng (YouTube Official MV)
-    youtubeId: "6dbUgMD1vxU",
-    title: "Tạm biệt nhé",
-    // Nếu muốn dùng file MP3 tự chép vào assets/, điền VD: "assets/music.mp3" (sẽ ưu tiên hơn YouTube)
+    // "See You Again" — Wiz Khalifa ft. Charlie Puth (bắt đầu ngay điệp khúc tại giây thứ 9)
+    // Muốn đổi bài khác: thay youtubeId & startSeconds (VD "Tạm biệt nhé": youtubeId: "6dbUgMD1vxU", startSeconds: 56)
+    youtubeId: "RgKAFK5djSk",
+    startSeconds: 9,
+    title: "See You Again",
+    // Hoặc chép file MP3 vào assets/ rồi điền đường dẫn (VD: "assets/music.mp3")
     customAudioUrl: ""
   }
 };
