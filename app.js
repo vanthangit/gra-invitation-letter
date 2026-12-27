@@ -7,8 +7,24 @@
   const $ = (id) => document.getElementById(id);
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function decodeToken(token) {
+    if (!token) return "";
+    try {
+      const b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+      const bin = atob(b64 + pad);
+      const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    } catch (_) {
+      return "";
+    }
+  }
+
   const params = new URLSearchParams(window.location.search);
-  const rawName = (params.get("to") || params.get("guest") || params.get("n") || "").trim().replace(/\s+/g, " ");
+  const decodedG = decodeToken(params.get("g") || "");
+  const rawName = (decodedG || params.get("to") || params.get("guest") || params.get("n") || "")
+    .trim()
+    .replace(/\s+/g, " ");
   const guestName = rawName;
   const displayPronoun = rawName || cfg.message.defaultPronoun || "mọi người";
   const coverName = rawName || cfg.message.defaultCoverName || "Gia đình, Thầy Cô & Các bạn";

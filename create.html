@@ -218,12 +218,19 @@
       const $ = (id) => document.getElementById(id);
       const baseUrl = new URL("./", window.location.href).href;
 
+      function encodeToken(name) {
+        const bytes = new TextEncoder().encode(name);
+        let bin = "";
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
       function buildUrl(name) {
-        return `${baseUrl}?to=${encodeURIComponent(name).replace(/%20/g, "+")}`;
+        return `${baseUrl}?g=${encodeToken(name)}`;
       }
 
       function buildMessage(name) {
-        return `Thắng thân gửi ${name} thiệp mời Lễ Tốt Nghiệp tại HCM-UTE (11h - 12h, Thứ Bảy 09/01/2027) ạ:\n${buildUrl(name)}`;
+        return `Thân gửi ${name} tấm thiệp mời Lễ Tốt Nghiệp của Thắng tại HCM-UTE (11h - 12h · Thứ Bảy, 09/01/2027) 🎓✨\n${buildUrl(name)}`;
       }
 
       let toastTimer = null;
