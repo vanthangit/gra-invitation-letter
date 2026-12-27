@@ -67,10 +67,10 @@ window.INVITATION_CONFIG = {
   ],
 
   music: {
-    // "Somewhere over the Rainbow" — Israel "IZ" Kamakawiwoʻole (nhẹ nhàng, chill, vào thẳng đoạn hát 0:35)
-    youtubeId: "V1bFr2SWP1I",
-    startSeconds: 35,
-    title: "Over the Rainbow",
+    // "A Million Dreams" — The Greatest Showman Cast (Official Audio, vào thẳng điệp khúc 1:04)
+    youtubeId: "pSQk-4fddDI",
+    startSeconds: 64,
+    title: "A Million Dreams",
     // Hoặc chép file MP3 vào assets/ rồi điền đường dẫn (VD: "assets/music.mp3")
     customAudioUrl: ""
   }
