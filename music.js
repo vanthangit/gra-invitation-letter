@@ -1,28 +1,35 @@
 /**
  * Music Controller:
- * 1. Plays custom local MP3 if configured in config.js (music.customAudioUrl)
- * 2. Otherwise plays the official Vietnamese graduation song via YouTube IFrame API (music.youtubeId)
- * 3. Automatically falls back to a warm built-in piano synthesizer if YouTube is unavailable/blocked
+ * 1. Plays custom local MP3 via HTML5 <audio> if configured (works seamlessly on iPhone, Android & Desktop without fullscreen video)
+ * 2. On Desktop & Android: plays official YouTube audio (music.youtubeId) from music.startSeconds
+ * 3. On iPhone/iPad (where Safari/Zalo/Messenger WKWebView forces YouTube iframes into fullscreen video)
+ *    or when YouTube is unavailable: plays a lush, warm 6/8 Piano & Strings ballad with soft hall reverb.
  */
 (function (global) {
   "use strict";
 
-  // Built-in gentle piano fallback (D Major)
-  const NOTE = {
-    Fs2: 92.5, G2: 98.0, A2: 110.0, B2: 123.47, D3: 146.83,
-    Cs4: 277.18, D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.0, A4: 440.0, B4: 493.88,
-    Cs5: 554.37, D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99
+  const isIOS =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  // Warm G-Major 6/8 cinematic piano & strings progression (gentle, uplifting, dreamlike)
+  const N = {
+    C2: 65.41, D2: 73.42, E2: 82.41, G2: 98.00, A2: 110.00, B2: 123.47,
+    C3: 130.81, D3: 146.83, E3: 164.81, Fs3: 185.00, G3: 196.00, A3: 220.00, B3: 246.94,
+    C4: 261.63, D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99
   };
 
-  const PROG = [
-    { bass: NOTE.D3, arp: [NOTE.D4, NOTE.A4, NOTE.Fs5, NOTE.A4, NOTE.D5, NOTE.A4, NOTE.Fs4, NOTE.A4] },
-    { bass: NOTE.A2, arp: [NOTE.E4, NOTE.A4, NOTE.E5, NOTE.Cs5, NOTE.A4, NOTE.E4, NOTE.Cs5, NOTE.E5] },
-    { bass: NOTE.B2, arp: [NOTE.Fs4, NOTE.B4, NOTE.D5, NOTE.B4, NOTE.Fs5, NOTE.D5, NOTE.B4, NOTE.Fs4] },
-    { bass: NOTE.Fs2, arp: [NOTE.Fs4, NOTE.A4, NOTE.Cs5, NOTE.A4, NOTE.Fs4, NOTE.Cs5, NOTE.A4, NOTE.Fs4] },
-    { bass: NOTE.G2, arp: [NOTE.G4, NOTE.B4, NOTE.D5, NOTE.B4, NOTE.G5, NOTE.D5, NOTE.B4, NOTE.G4] },
-    { bass: NOTE.D3, arp: [NOTE.Fs4, NOTE.A4, NOTE.D5, NOTE.A4, NOTE.Fs5, NOTE.D5, NOTE.A4, NOTE.Fs4] },
-    { bass: NOTE.G2, arp: [NOTE.G4, NOTE.B4, NOTE.D5, NOTE.G5, NOTE.Fs5, NOTE.E5, NOTE.D5, NOTE.B4] },
-    { bass: NOTE.A2, arp: [NOTE.E4, NOTE.A4, NOTE.Cs5, NOTE.E5, NOTE.A4, NOTE.Cs5, NOTE.E5, NOTE.A4] }
+  // 8-bar 6/8 dreamy ballad (6 eighth-notes per bar)
+  const BALLAD = [
+    { bass: N.G2, pad: [N.G3, N.B3, N.D4], arp: [N.G3, N.D4, N.G4, N.B4, N.G4, N.D4], mel: [N.B4, 0, 0, N.D5, 0, N.B4] },
+    { bass: N.D2, pad: [N.Fs3, N.A3, N.D4], arp: [N.D3, N.A3, N.D4, N.Fs4, N.D4, N.A3], mel: [N.A4, 0, 0, N.D5, 0, N.A4] },
+    { bass: N.E2, pad: [N.G3, N.B3, N.E4], arp: [N.E3, N.B3, N.E4, N.G4, N.E4, N.B3], mel: [N.G4, 0, N.A4, N.B4, 0, N.G4] },
+    { bass: N.C2, pad: [N.G3, N.C4, N.E4], arp: [N.C3, N.G3, N.C4, N.E4, N.C4, N.G3], mel: [N.E5, 0, 0, N.D5, 0, N.C5] },
+    { bass: N.G2, pad: [N.G3, N.B3, N.D4], arp: [N.G3, N.D4, N.G4, N.B4, N.G4, N.D4], mel: [N.B4, 0, N.C5, N.D5, 0, N.G5] },
+    { bass: N.D2, pad: [N.Fs3, N.A3, N.D4], arp: [N.D3, N.A3, N.D4, N.Fs4, N.D4, N.A3], mel: [N.Fs5, 0, 0, N.D5, 0, N.A4] },
+    { bass: N.C2, pad: [N.G3, N.C4, N.E4], arp: [N.C3, N.G3, N.C4, N.E4, N.G4, N.E4], mel: [N.E5, 0, N.D5, N.C5, 0, N.B4] },
+    { bass: N.D2, pad: [N.G3, N.A3, N.D4], arp: [N.D3, N.A3, N.D4, N.Fs4, N.A4, N.D4], mel: [N.A4, 0, 0, N.B4, 0, N.A4] }
   ];
 
   function createSynthFallback() {
@@ -32,45 +39,119 @@
     let step = 0;
     let playing = false;
 
+    function createReverb(audioCtx, seconds, decay) {
+      const rate = audioCtx.sampleRate;
+      const len = Math.floor(rate * seconds);
+      const buf = audioCtx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+        }
+      }
+      const conv = audioCtx.createConvolver();
+      conv.buffer = buf;
+      return conv;
+    }
+
     function init() {
       if (ctx) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       ctx = new AC();
+
       master = ctx.createGain();
       master.gain.setValueAtTime(0.0001, ctx.currentTime);
-      master.connect(ctx.destination);
+
+      const dry = ctx.createGain();
+      dry.gain.value = 0.58;
+
+      const wet = ctx.createGain();
+      wet.gain.value = 0.5;
+
+      const reverb = createReverb(ctx, 2.6, 2.5);
+      master.connect(dry);
+      dry.connect(ctx.destination);
+      master.connect(reverb);
+      reverb.connect(wet);
+      wet.connect(ctx.destination);
     }
 
-    function note(freq, t, dur, vel) {
+    function playPiano(freq, t, dur, vel) {
+      if (!freq || !ctx || !master) return;
       const g = ctx.createGain();
       const f = ctx.createBiquadFilter();
       f.type = "lowpass";
-      f.frequency.setValueAtTime(Math.min(freq * 4, 2400), t);
-      f.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 420), t + dur);
+      f.frequency.setValueAtTime(Math.min(freq * 4.5, 2800), t);
+      f.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.3, 380), t + dur);
 
-      const o = ctx.createOscillator();
-      o.type = "triangle";
-      o.frequency.setValueAtTime(freq, t);
+      const o1 = ctx.createOscillator();
+      o1.type = "triangle";
+      o1.frequency.setValueAtTime(freq, t);
+
+      const o2 = ctx.createOscillator();
+      o2.type = "sine";
+      o2.frequency.setValueAtTime(freq * 2, t);
+      const o2g = ctx.createGain();
+      o2g.gain.value = 0.14;
 
       g.gain.setValueAtTime(0.0001, t);
       g.gain.linearRampToValueAtTime(vel, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(vel * 0.35, t + dur * 0.45);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
 
-      o.connect(f);
+      o1.connect(f);
+      o2.connect(o2g);
+      o2g.connect(f);
       f.connect(g);
       g.connect(master);
-      o.start(t);
-      o.stop(t + dur + 0.05);
+
+      o1.start(t);
+      o2.start(t);
+      o1.stop(t + dur + 0.06);
+      o2.stop(t + dur + 0.06);
+    }
+
+    function playStrings(freqs, t, dur) {
+      if (!ctx || !master) return;
+      const g = ctx.createGain();
+      const f = ctx.createBiquadFilter();
+      f.type = "lowpass";
+      f.frequency.value = 900;
+
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.026, t + 0.75);
+      g.gain.setValueAtTime(0.024, t + dur - 0.75);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      f.connect(g);
+      g.connect(master);
+
+      freqs.forEach((hz) => {
+        const o = ctx.createOscillator();
+        o.type = "sine";
+        o.frequency.setValueAtTime(hz, t);
+        o.connect(f);
+        o.start(t);
+        o.stop(t + dur + 0.08);
+      });
     }
 
     function tick() {
       if (!playing || !ctx) return;
-      const bar = PROG[Math.floor(step / 8) % PROG.length];
-      const sub = step % 8;
+      const bar = BALLAD[Math.floor(step / 6) % BALLAD.length];
+      const sub = step % 6;
       const now = ctx.currentTime + 0.04;
-      if (sub === 0) note(bar.bass, now, 3.6, 0.14);
-      note(bar.arp[sub], now, 1.35, sub % 2 === 0 ? 0.11 : 0.075);
+      const eighth = 0.42;
+
+      if (sub === 0) {
+        playPiano(bar.bass, now, eighth * 5.8, 0.13);
+        playStrings(bar.pad, now, eighth * 6.2);
+      }
+      playPiano(bar.arp[sub], now, eighth * 2.4, sub === 0 || sub === 3 ? 0.095 : 0.065);
+      if (bar.mel[sub]) {
+        playPiano(bar.mel[sub], now, eighth * 3.1, 0.125);
+      }
       step++;
     }
 
@@ -83,9 +164,9 @@
         playing = true;
         master.gain.cancelScheduledValues(ctx.currentTime);
         master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), ctx.currentTime);
-        master.gain.linearRampToValueAtTime(0.7, ctx.currentTime + 0.7);
+        master.gain.linearRampToValueAtTime(0.8, ctx.currentTime + 0.8);
         tick();
-        timer = setInterval(tick, 480);
+        timer = setInterval(tick, 420);
         return true;
       },
       stop() {
@@ -95,7 +176,7 @@
         if (ctx && master) {
           master.gain.cancelScheduledValues(ctx.currentTime);
           master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-          master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+          master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
         }
       },
       isPlaying: () => playing
@@ -109,7 +190,8 @@
     const startSeconds = Math.max(0, Number(cfg.startSeconds) || 0);
     const synth = createSynthFallback();
 
-    let mode = customUrl ? "audio" : (youtubeId ? "youtube" : "synth");
+    // Never use YouTube iframe on iOS (Zalo/Messenger/Safari WKWebView forces video player fullscreen)
+    let mode = customUrl ? "audio" : (youtubeId && !isIOS ? "youtube" : "synth");
     let audio = null;
     let ytPlayer = null;
     let ytReady = false;
@@ -121,15 +203,16 @@
 
     function notify(state) {
       playing = state;
-      if (typeof onStateChange === "function") onStateChange(playing);
+      if (typeof onStateChange === "function") onStateChange(playing, mode);
     }
 
     if (mode === "audio") {
       audio = new Audio(customUrl);
       audio.loop = true;
-      audio.volume = 0.55;
+      audio.volume = 0.6;
+      audio.setAttribute("playsinline", "");
       audio.addEventListener("error", () => {
-        mode = youtubeId ? "youtube" : "synth";
+        mode = youtubeId && !isIOS ? "youtube" : "synth";
         if (wantPlay) start();
       });
     }
@@ -252,7 +335,6 @@
       if (mode === "youtube" && !ytFailed) {
         ytConfirmedPlaying = false;
         clearTimeout(fallbackTimer);
-        // If YouTube doesn't start within 4.5s (offline/blocked/iOS restriction), smoothly fall back to built-in piano
         fallbackTimer = setTimeout(() => {
           if (wantPlay && !ytConfirmedPlaying && mode === "youtube") {
             switchToSynthFallback();
@@ -274,7 +356,6 @@
             return true;
           }
         }
-        // YT API still loading — onReady will start immediately
         notify(true);
         return true;
       }
@@ -308,7 +389,8 @@
         }
         return await start();
       },
-      isPlaying: () => playing
+      isPlaying: () => playing,
+      getMode: () => mode
     };
   }
 
