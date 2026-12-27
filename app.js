@@ -384,6 +384,12 @@
   $("googleMapsLink").href = cfg.event.mapsUrl;
   $("downloadPngBtn").addEventListener("click", downloadPng);
 
+  if (cfg.event.parkingNote) {
+    const note = $("parkingNote");
+    note.textContent = cfg.event.parkingNote;
+    note.classList.remove("hidden");
+  }
+
   initMusic();
   initGate();
   initAutoRollControls();

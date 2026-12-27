@@ -24,6 +24,7 @@ window.INVITATION_CONFIG = {
     timeRange: "11h - 12h",
     venue: "Hội trường lớn · HCM-UTE",
     address: "01 Võ Văn Ngân, P. Linh Chiểu, TP. Thủ Đức, TP.HCM",
+    parkingNote: "Gửi xe: Vào cổng chính rẽ phải, bãi gửi xe ngay sân bóng.",
     mapsUrl:
       "https://www.google.com/maps?q=H%E1%BB%99i+Tr%C6%B0%E1%BB%9Dng+L%E1%BB%9Bn+-+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+S%C6%B0+ph%E1%BA%A1m+K%E1%BB%B9+thu%E1%BA%ADt+Tp.+H%E1%BB%93+Ch%C3%AD+Minh,+tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+K%E1%BB%B9+thu%E1%BA%ADt,+01+%C4%90.+V%C3%B5+V%C4%83n+Ng%C3%A2n,+Khu+A,+Th%E1%BB%A7+%C4%90%E1%BB%A9c,+H%E1%BB%93+Ch%C3%AD+Minh&ftid=0x317527754091cfb5:0x743bb42bd7631d80"
   },
