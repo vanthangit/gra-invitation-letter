@@ -13,9 +13,9 @@ window.INVITATION_CONFIG = {
     university: "HCM-UTE"
   },
 
-  // Số điện thoại in trực tiếp lên thiệp (thay bằng SĐT thật của bạn)
+  // Số điện thoại in trực tiếp lên thiệp
   contact: {
-    phone: "0xxx xxx xxx"
+    phone: "0369 945 674"
   },
 
   event: {
