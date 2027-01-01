@@ -32,7 +32,7 @@ window.INVITATION_CONFIG = {
     defaultCoverName: "Gia đình & Bạn bè",
     defaultPronoun: "mọi người",
     body:
-      "Sắp tốt nghiệp rồi! Rất vui nếu hôm đó {name} ghé chơi và chụp cùng Thắng vài tấm hình kỷ niệm.",
+      "Thắng sắp chính thức tốt nghiệp rồi! Rất vui nếu hôm đó {name} có thể dành chút thời gian đến chung vui và lưu lại vài tấm ảnh kỷ niệm cùng Thắng.",
     quote:
       "Đi chậm một chút cũng không sao, miễn là không dừng lại, vì không bước chân nào là lãng phí.",
     closing: "~ Hẹn gặp nhé ~"
@@ -42,27 +42,27 @@ window.INVITATION_CONFIG = {
     {
       date: "09 · 2022",
       title: "Nhập học HCM-UTE",
-      text: "Bắt đầu làm sinh viên Khoa Công nghệ Thông tin, cái gì cũng mới mẻ."
+      text: "Bước vào giảng đường Khoa Công nghệ Thông tin, bắt đầu một hành trình mới với thật nhiều điều lạ lẫm."
     },
     {
       date: "2023",
       title: "Kỹ thuật Dữ liệu",
-      text: "Quen dần với chuyên ngành, với code, dữ liệu và mấy tối chạy bài cùng tụi bạn."
+      text: "Làm quen với chuyên ngành, với những dòng code, dữ liệu và những buổi học nhóm cùng bạn bè."
     },
     {
       date: "2024 – 2025",
       title: "Đồ án & Deadline",
-      text: "Quay cuồng với đồ án, thi cử, chạy deadline — mệt nhưng vui vì luôn có người đi cùng."
+      text: "Những kỳ thi, đồ án và mùa deadline dày đặc — đôi lúc mệt mỏi, nhưng luôn đáng nhớ vì có mọi người đồng hành."
     },
     {
       date: "2026",
-      title: "Về đích",
-      text: "Hoàn thành xong hết môn học và đồ án cuối cùng. Cảm ơn gia đình, Thầy Cô và bạn bè đã luôn hỗ trợ."
+      title: "Hoàn thành chặng đường",
+      text: "Hoàn tất các học phần và đồ án tốt nghiệp. Cảm ơn gia đình, Thầy Cô và bạn bè đã luôn ủng hộ suốt thời gian qua."
     },
     {
       date: "09 · 01 · 2027",
       title: "Lễ Tốt Nghiệp",
-      text: "Cuối cùng cũng tới ngày nhận bằng rồi — hẹn gặp {name} hôm đó nhé!",
+      text: "Ngày nhận bằng chính thức đã đến — rất mong được gặp {name} trong dịp đặc biệt này!",
       final: true
     }
   ],
