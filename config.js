@@ -32,7 +32,7 @@ window.INVITATION_CONFIG = {
     defaultCoverName: "Gia đình & Bạn bè",
     defaultPronoun: "mọi người",
     body:
-      "Thắng sắp chính thức tốt nghiệp rồi! Rất vui nếu hôm đó {name} có thể dành chút thời gian đến chung vui và lưu lại vài tấm ảnh kỷ niệm cùng Thắng.",
+      "Thắng chính thức tốt nghiệp rồi! Rất vui nếu hôm đó {name} sắp xếp đến chung vui và chụp cùng Thắng vài tấm hình.",
     quote:
       "Đi chậm một chút cũng không sao, miễn là không dừng lại, vì không bước chân nào là lãng phí.",
     closing: "~ Hẹn gặp nhé ~"
