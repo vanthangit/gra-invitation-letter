@@ -29,40 +29,40 @@ window.INVITATION_CONFIG = {
   },
 
   message: {
-    defaultCoverName: "Gia đình, Thầy Cô & Các bạn",
+    defaultCoverName: "Gia đình & Bạn bè",
     defaultPronoun: "mọi người",
     body:
-      "Đây là một dấu mốc đẹp mà Thắng muốn lưu giữ ở tuổi thanh xuân. Sẽ thật hạnh phúc nếu trong khoảnh khắc đáng nhớ ấy có sự hiện diện của {name}.",
+      "Sắp tốt nghiệp rồi! Rất vui nếu hôm đó {name} ghé chơi và chụp cùng Thắng vài tấm hình kỷ niệm.",
     quote:
       "Đi chậm một chút cũng không sao, miễn là không dừng lại, vì không bước chân nào là lãng phí.",
-    closing: "~ Cảm ơn thật nhiều ~"
+    closing: "~ Hẹn gặp nhé ~"
   },
 
   timeline: [
     {
       date: "09 · 2022",
-      title: "Ngày đầu đến HCM-UTE",
-      text: "Bỡ ngỡ bước vào giảng đường Khoa Công nghệ Thông tin, mang theo thật nhiều háo hức của tuổi mười tám."
+      title: "Nhập học HCM-UTE",
+      text: "Bắt đầu làm sinh viên Khoa Công nghệ Thông tin, cái gì cũng mới mẻ."
     },
     {
       date: "2023",
-      title: "Tìm thấy con đường",
-      text: "Chọn gắn bó với Kỹ thuật Dữ liệu — những dòng code, những con số và bao đêm thức khuya cùng bạn bè."
+      title: "Kỹ thuật Dữ liệu",
+      text: "Quen dần với chuyên ngành, với code, dữ liệu và mấy tối chạy bài cùng tụi bạn."
     },
     {
       date: "2024 – 2025",
-      title: "Trưởng thành từng ngày",
-      text: "Đồ án, deadline, những mùa thi và những người bạn đã cùng nhau đi qua tất cả. Có lúc chững lại, nhưng chưa bao giờ dừng bước."
+      title: "Đồ án & Deadline",
+      text: "Quay cuồng với đồ án, thi cử, chạy deadline — mệt nhưng vui vì luôn có người đi cùng."
     },
     {
       date: "2026",
-      title: "Chặng cuối",
-      text: "Khép lại những năm tháng sinh viên đầy ắp kỷ niệm — biết ơn sự dạy dỗ của Thầy Cô và tình thương của gia đình."
+      title: "Về đích",
+      text: "Hoàn thành xong hết môn học và đồ án cuối cùng. Cảm ơn gia đình, Thầy Cô và bạn bè đã luôn hỗ trợ."
     },
     {
       date: "09 · 01 · 2027",
       title: "Lễ Tốt Nghiệp",
-      text: "Và đây là cột mốc Thắng mong được chia sẻ cùng {name}.",
+      text: "Cuối cùng cũng tới ngày nhận bằng rồi — hẹn gặp {name} hôm đó nhé!",
       final: true
     }
   ],
