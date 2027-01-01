@@ -35,7 +35,7 @@ window.INVITATION_CONFIG = {
       "Đây là một dấu mốc đẹp mà Thắng muốn lưu giữ ở tuổi thanh xuân. Sẽ thật hạnh phúc nếu trong khoảnh khắc đáng nhớ ấy có sự hiện diện của {name}.",
     quote:
       "Đi chậm một chút cũng không sao, miễn là không dừng lại, vì không bước chân nào là lãng phí.",
-    closing: "~ Trân trọng cảm ơn ~"
+    closing: "~ Cảm ơn thật nhiều ~"
   },
 
   timeline: [

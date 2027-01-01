@@ -212,7 +212,7 @@
     if (name) {
       ctx.fillStyle = "#9C754D";
       ctx.font = `500 25px ${FONT_SANS}`;
-      ctx.fillText("Trân trọng kính mời", cx, y);
+      ctx.fillText("Thân mời", cx, y);
       ctx.fillStyle = "#6C4C2D";
       fitFont(ctx, name, "italic 600", 54, FONT_SERIF, 640);
       ctx.fillText(name, cx, y + 32);
